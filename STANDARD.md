@@ -1,0 +1,108 @@
+# Front of House Slide Standard
+
+A repeatable system for Sunday projection. Conservative, dark, and built to be read from the back row.
+
+The machine-readable half of this standard is `themes/sanctuary.json`. If the two disagree, the theme file wins and this document needs an edit.
+
+---
+
+## 1. What goes on the screen
+
+**On screen:** scripture (full text and reference), section breaks, the closing, and one or two full-bleed images.
+
+**In the speaker notes:** commentary, teaching points, applications, "not on screen" asides, and anything you would not want the room reading while you talk.
+
+Working decks usually mark their own screen content with a warm accent colour. That mark is the rule: accent text becomes slides, everything else becomes notes. Nothing is deleted — it moves to the Notes pane, where the preacher still has it in Presenter View.
+
+---
+
+## 2. The look
+
+Near-black, warm cream, one gold accent, one photograph. A quiet printed page, not a light show.
+
+### Colour
+
+| Role | Hex | Notes |
+|---|---|---|
+| Background | `#0B0B0C` → `#14100A` | Near-black with a soft warm pool at the bottom |
+| Scripture / body | `#F6F0E2` | Warm cream, never pure white. **17:1** |
+| Secondary text | `#C6BAA6` | Subtitles. **10.3:1** |
+| Gold accent | `#E3B45C` | References, labels, rules. **10.3:1** |
+| Hairline | `#3A3128` | Dividers only, never text |
+| Small print | `#94897A` | Credits only. **5.7:1** |
+
+Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are deliberately desaturated so a projector cannot make them glow.
+
+### Type
+
+| Use | Font | Size |
+|---|---|---|
+| Scripture | Georgia **Bold** | 40–46 pt |
+| Reference (top of scripture slides) | Arial Bold, uppercase, +2 pt tracking | **26 pt** |
+| Message title | Georgia Bold | 68 pt |
+| Section title | Georgia Bold | 54 pt |
+| Subject ("The Donkey") | Georgia Bold | 78 pt |
+| Subtitle | Georgia Regular | 34 pt |
+| Labels (`DONKEY`, `SHEEP`) | Arial Bold, uppercase | 15 pt |
+
+Georgia and Arial ship with macOS and Windows, so the file travels. **No italics anywhere** — italic serif is the first thing to disappear on a projector, and it was the most common complaint on the first version of this deck.
+
+### Layout
+
+- 16:9, 13.333 × 7.5 in.
+- Side margins **1.15 in**; text never crosses them.
+- Reference sits top-left at 0.42 in, with a hairline at 0.98 in. The eye enters at the reference and falls into the verse.
+- Scripture body starts at 1.08 in and runs to 6.44 in.
+- Left-aligned, never justified.
+- **Seven lines maximum.** If it will not fit at 40 pt, split the passage at a sentence boundary rather than shrinking the type.
+- One idea per slide. White space is doing work.
+
+---
+
+## 3. Slide patterns
+
+1. **Opener** — full-bleed artwork, no text.
+2. **Title** — date kicker, gold rule, two-line title, subtitle, speaker.
+3. **Section** — kicker, rule, two-line title, subtitle (one or two balanced lines).
+4. **Subject** — `First / The Donkey`, `Second / The Sheep`.
+5. **Scripture** — reference + hairline, verse centred in the body area.
+6. **Image** — full-bleed photograph, no text.
+7. **Closing** — image right, dark panel left, two short imperatives.
+
+Add a slide by duplicating the closest pattern. Do not invent a new one mid-series.
+
+---
+
+## 4. Accessibility checklist
+
+- [ ] Body text is 40 pt or larger and bold.
+- [ ] No more than 7 lines per slide.
+- [ ] No italics; no all-caps paragraphs.
+- [ ] Text sits on near-black, never on busy artwork without a scrim.
+- [ ] Contrast is at least 4.5:1 (all colours above pass; `verify.py` checks every run).
+- [ ] Every slide has an explicit background fill, not just a full-bleed picture.
+- [ ] No progress markers (`1 / 2`) on screen.
+- [ ] Curly quotes and true en dashes (`–`) in references.
+- [ ] Images have alt text.
+
+---
+
+## 5. ProPresenter and other importers
+
+A slide whose background is only a full-bleed picture has **no** background fill in the file — the master's white shows through the moment an importer looks at the slide rather than the pixels. Every slide therefore carries an explicit `<p:bg>` solid fill, and so does the master.
+
+If a deck still imports white, the importer is reading the theme rather than the slide; set the background on the theme's `bg1` as well.
+
+Notes live in the speaker-notes pane and survive the import; they are for the operator's monitor, not the house screens.
+
+---
+
+## 6. Files
+
+| File | Purpose |
+|---|---|
+| `scripts/inspect_source.py` | Classify a notes PDF into screen text and notes text |
+| `scripts/build.py` | Manifest → `.pptx` |
+| `scripts/verify.py` | Preview render + accessibility/layout audit |
+| `themes/sanctuary.json` | Palette, type scale, limits |
+| `examples/donkey-and-sheep/` | Complete worked example |

@@ -1,0 +1,242 @@
+# Worked example: Message 1 of "What the Herd Heard" (Dec 13, 2026).
+# Build:  python scripts/build.py examples/donkey-and-sheep/deck.yaml
+# Verify: python scripts/verify.py examples/donkey-and-sheep/deck.yaml
+
+title: "What the Herd Heard — Part One: Donkey & Sheep"
+theme: ../../themes/sanctuary.json
+output: out/Donkey-and-Sheep_FOH_2026-12-13.pptx
+
+meta:
+  author: Trent Renner
+  subject: Front of House slides — December 13, 2026
+
+slides:
+  - type: opener
+    image: art/title-art.jpg
+    alt: Title artwork — a donkey and a sheep beneath the star of Bethlehem
+    notes: |
+      WHAT THE HERD HEARD — Message 1, Donkey & Sheep. Part One: The Burden & The Shepherd.
+      Hold this slide through the opening greeting, then advance.
+
+  - type: title
+    kicker: Message One · December 13, 2026
+    title: ["WHAT THE", "HERD HEARD"]
+    subtitle: Donkey & Sheep · Part One
+    credit: Trent Renner
+    notes: |
+      Say the title out loud as it lands: "What the Herd Heard."
+
+      Big idea from the intro: all creation, and specifically the animals present for the birth of Jesus,
+      weren't just a passive backdrop to the Nativity where God became human. Every creature reflects an
+      imagery of God's design and every creature has God-given traits that honor Jesus' ultimate purpose.
+      When Jesus entered the world, all creation recognized its Creator — and the herd heard the Good News first.
+
+      (This paragraph was white text in the working deck, so it stays in the notes, not on the screen.)
+
+  - type: section
+    kicker: Part One
+    title: ["The Burden &", "The Shepherd"]
+    subtitle: ["God meets us in our heavy lifting", "and our wandering."]
+    notes: |
+      Part One framing. Two members of the herd, two invitations: the donkey (the burden) and the sheep (the wandering).
+
+  - type: subject
+    kicker: First
+    title: The Donkey
+    subtitle: Carrying what we cannot bear alone.
+    notes: |
+      THE DONKEY — Gift & Use: built for endurance, sure-footed on rough terrain, designed to carry heavy loads
+      over long distances. Often overlooked or seen as stubborn, yet essential for everyday survival in the
+      ancient world.
+
+      What the donkey heard & saw: the long, grueling 90-mile trek from Nazareth to Bethlehem (Luke 2:1-5).
+      The exhaustion of Mary and Joseph. The rejection at the inn. The donkey carried the physical weight of
+      the pregnant mother who was carrying the spiritual weight of the world.
+
+  - type: scripture
+    reference: Isaiah 9:6
+    text: "“For a Child is born to us, a Son is given to us. The government will rest on His shoulders.
+      And He will be called: Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."
+    notes: |
+      Written 700 years before Jesus' birth. Let the names land one at a time: Wonderful Counselor, Mighty God,
+      Everlasting Father, Prince of Peace.
+
+  - type: scripture
+    reference: Isaiah 9:6
+    text: "His government and its peace will never end. He will rule with fairness and justice from the throne
+      of His ancestor David for all eternity. The passionate commitment of the Lord of Heaven’s Armies
+      will make this happen.”"
+
+  - type: scripture
+    reference: Luke 2:1–8
+    text: "“At that time the Roman Emperor, Augustus, decreed that a census should be taken throughout the Roman
+      Empire. All returned to their own ancestral towns to register for the census."
+    notes: |
+      The 90-mile trek. Mary is "obviously pregnant" — this is not a comfortable trip. The donkey is doing the
+      hidden work.
+
+  - type: scripture
+    reference: Luke 2:1–8
+    text: "And because Joseph was a descendant of King David, he had to go to Bethlehem in Judea, David’s ancient
+      home. He traveled there from the village of Nazareth in Galilee."
+
+  - type: scripture
+    reference: Luke 2:1–8
+    text: "He took with him Mary, his fiancée, who was now obviously pregnant. And while there, the time came for
+      her baby to be born. She gave birth to her first child, a son. She wrapped Him snugly in strips of cloth
+      and laid him in a manger.”"
+    notes: |
+      Rejection at the inn. The donkey carried the physical weight of the pregnant mother who was carrying the
+      spiritual weight of the world.
+
+      Note: the source deck cites Luke 2:1-8 but quotes through verse 7 — kept the citation as written.
+
+  - type: scripture
+    reference: Matthew 11:28–30
+    text: "“Then Jesus said, ‘Come to Me, all of you who are weary and carry heavy burdens, and I will give you
+      rest. Take my yoke upon you. Let me teach you, because I am humble and gentle at heart,"
+    notes: |
+      SURRENDERED STRENGTH: a donkey's strength is meant to be harnessed by a master; our strength finds its true
+      purpose when surrendered to Jesus. The Burden-Bearer: the donkey carried the expectant mother to Bethlehem
+      so Jesus could eventually carry our sin to the cross at Golgotha.
+
+      DONKEY APPLICATION: What heavy load did you walk into church carrying today? Jesus didn't come to add another
+      religious burden to your back; He came to carry what you were never meant to bear.
+
+  - type: scripture
+    reference: Matthew 11:28–30
+    text: "and you will find rest for your souls. For my yoke is easy to bear, and the burden I give you is light.’”"
+
+  - type: scripture
+    reference: Galatians 6:2
+    text: "“Dear brothers and sisters, if another believer is overcome by some sin, you who are godly should gently
+      and humbly help that person back onto the right path."
+    notes: |
+      With Jesus helping us carry our burdens, we can now help each other carry burdens (Galatians 6:1-2).
+
+      This is the turn from the vertical to the horizontal — the donkey application becomes a community assignment.
+
+  - type: scripture
+    reference: Galatians 6:2
+    text: "And be careful not to fall into the same temptation yourself. Share each other’s burdens, and in this
+      way obey the law of Christ.”"
+
+  - type: scripture
+    reference: Luke 10:27
+    text: "“Love the Lord your God with all your heart, soul, strength, and mind, and love your neighbor as yourself.”"
+    notes: |
+      Short verse — let it sit. The image of the cross follows (source deck note: "Image of the cross").
+
+      Advance to the image while the verse is still being read.
+
+  - type: image
+    image: art/cross.jpg
+    alt: A rough wooden cross in a stable, carved with the words NEIGHBOR and LORD
+    notes: |
+      Silent visual. Love the Lord (vertical beam) and love your neighbor (horizontal beam).
+      Hold in silence for several seconds.
+
+  - type: subject
+    kicker: Second
+    title: The Sheep
+    subtitle: Vulnerable without a voice to guide them.
+    notes: |
+      THE SHEEP — Gift & Use: wool for warmth, milk for nourishment, and the unblemished sacrifice for atonement.
+      Naturally defenseless, nearsighted, and prone to wander off without a shepherd.
+
+      What the sheep heard & saw: the sudden, blinding glory of the angel choir shattering the quiet night outside
+      Bethlehem (Luke 2:8-14). While religious leaders slept in Jerusalem, the announcement went straight to
+      shepherds in the fields — the very fields where temple sacrificial lambs were born and swaddled.
+
+  - type: scripture
+    reference: Luke 15:4–7
+    text: "“So Jesus told them this story: If a man has a hundred sheep and one of them gets lost, what will he do?
+      Won’t he leave the ninety-nine others in the wilderness and go to search for the one that is lost until
+      he finds it?"
+    notes: |
+      Jesus took on two roles as He was born.
+
+      1. The Good Shepherd & The Lamb: Jesus steps into the world as both the Shepherd who seeks the lost
+      (Luke 15:4-7) and the Lamb who is sacrificed (John 10:11-16).
+
+  - type: scripture
+    reference: Luke 15:4–7
+    text: "And when he has found it, he will joyfully carry it home on his shoulders. When he arrives he will call
+      together his friends and neighbors, saying, ‘Rejoice with me because I have found my lost sheep.’"
+
+  - type: scripture
+    reference: Luke 15:4–7
+    text: "In the same way, there is more joy in heaven over one lost sinner who repents and returns to God than
+      over ninety-nine others who are righteous and haven’t strayed.”"
+
+  - type: scripture
+    reference: John 10:11–16
+    text: "“I am the good shepherd. The good shepherd sacrifices his life for the sheep. A hired hand will run when
+      he sees a wolf coming. He will abandon the sheep because they don’t belong to him and he isn’t their shepherd."
+    notes: |
+      The difference between a shepherd and a hired hand is ownership, not pay.
+
+  - type: scripture
+    reference: John 10:11–16
+    text: "And so the wolf attacks them and scatters the flock. The hired hand runs away because he’s working only
+      for the money and doesn’t really care about the sheep."
+
+  - type: scripture
+    reference: John 10:11–16
+    text: "I am the good shepherd; I know my own sheep and they know me, just as my Father knows me and I know the
+      Father. So I sacrifice my life for the sheep. I have other sheep too, that are not in this sheepfold."
+
+  - type: scripture
+    reference: John 10:11–16
+    text: "I must bring them also. They will listen to my voice, and there will be one flock with one shepherd.”"
+    notes: |
+      Role two: the ultimate Lamb of God who takes away the sin of the world — making every future temple sacrifice
+      unnecessary.
+
+  - type: scripture
+    reference: John 1:29
+    text: "“The next day, John the Baptist saw Jesus coming toward him and said, ‘Look! The Lamb of God who takes
+      away the sin of the world.’”"
+    notes: |
+      Those were Jesus' two roles and reasons for being born — the Good Shepherd and the Sheep. No easy task.
+
+  - type: scripture
+    reference: John 10:27–28
+    text: "“My sheep listen to my voice; I know them, and they follow Me. I give them eternal life, and they will
+      never perish.”"
+    notes: |
+      LEARN FROM THE SHEEP — 1. You must learn to hear Jesus' voice. Sheep survive not because they are smart or
+      strong, but because they recognize their shepherd's voice.
+
+  - type: scripture
+    reference: Isaiah 53:6
+    text: "“All of us, like sheep, have strayed away. We have left God’s paths to follow our own. Yet the Lord laid
+      on Him the sins of us all.”"
+    notes: |
+      2. We are like sheep. Sheep application: like sheep, we are prone to drift and easily frightened by darkness.
+      Christmas is the proof that God didn't wait for us to find our way back — the Great Shepherd came to the field
+      to find us.
+
+  - type: scripture
+    reference: Luke 2:10–11
+    text: "“But the angel reassured them. ‘Don’t be afraid!’ He said. ‘I bring you good news that will bring great
+      joy to all the people. The Savior — yes, the Messiah, the Lord, has been born today in Bethlehem.’”"
+    notes: |
+      The announcement went to the night shift, not the religious leaders. Good news for all the people — including
+      the ones who smell like sheep.
+
+  - type: closing
+    kicker: Take Home
+    title: ["The Manger’s Purpose", "Is the Cross"]
+    image: art/manger.jpg
+    alt: Wooden manger holding a sleeping infant, shaped like a cross
+    points:
+      - [Donkey, "Lay down your burden."]
+      - [Sheep, "Listen for the Shepherd’s voice."]
+    notes: |
+      TAKE HOME: The Manger's purpose is the cross.
+
+      Decide to mentally "lay down your burden" (Donkey) and "listen for the Shepherd's voice" (Sheep).
+      Remember these critical things by the image of the cross and the manger combined.
+
+      Close in prayer. Hold this slide through the response.

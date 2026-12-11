@@ -1,0 +1,5 @@
+interface:
+  display_name: "FOH Slides"
+  short_description: "Build readable Sunday projection decks from sermon notes"
+policy:
+  allow_implicit_invocation: true

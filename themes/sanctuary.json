@@ -1,0 +1,42 @@
+{
+  "name": "Sanctuary",
+  "background": {
+    "top": "#0B0B0C",
+    "bottom": "#14100A",
+    "glow": "#7A5530",
+    "glow_strength": 0.3
+  },
+  "ink": {
+    "primary": "#F6F0E2",
+    "secondary": "#C6BAA6",
+    "muted": "#94897A",
+    "accent": "#E3B45C",
+    "rule": "#3A3128"
+  },
+  "fonts": {
+    "serif": "Georgia",
+    "sans": "Arial"
+  },
+  "sizes": {
+    "title": 68,
+    "section": 54,
+    "subject": 78,
+    "closing": 34,
+    "scripture": [
+      46,
+      44,
+      42,
+      40
+    ],
+    "label": 26,
+    "subtitle": 34
+  },
+  "type": {
+    "body_weight": "bold",
+    "scripture_line": 1.12,
+    "max_lines": 7
+  },
+  "layout": {
+    "margin": 1.15
+  }
+}
