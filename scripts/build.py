@@ -82,15 +82,17 @@ class Theme:
 
     @property
     def serif(self):
-        return self.data["fonts"]["serif"]
+        f = self.data["fonts"]
+        return f.get("body") or f["serif"]
 
     @property
     def sans(self):
-        return self.data["fonts"]["sans"]
+        f = self.data["fonts"]
+        return f.get("label") or f.get("sans") or self.serif
 
     @property
     def margin(self):
-        return float(self.data["layout"].get("margin", 1.15))
+        return float(self.data["layout"].get("margin", 1.05))
 
     @property
     def scripture_sizes(self):
@@ -136,10 +138,15 @@ FONT_FILES = {
     ("Arial", True, False): ["Arial Bold.ttf"],
     ("Arial", False, True): ["Arial Italic.ttf"],
     ("Arial", True, True): ["Arial Bold Italic.ttf"],
+    ("Verdana", False, False): ["Verdana.ttf"],
+    ("Verdana", True, False): ["Verdana Bold.ttf"],
+    ("Verdana", False, True): ["Verdana Italic.ttf"],
+    ("Verdana", True, True): ["Verdana Bold Italic.ttf"],
 }
 FALLBACKS = {
     "Georgia": ["DejaVuSerif.ttf", "LiberationSerif-Regular.ttf", "Times New Roman.ttf"],
     "Arial": ["DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
+    "Verdana": ["DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
 }
 FONT_DIRS = [
     "/System/Library/Fonts/Supplemental",
@@ -344,7 +351,7 @@ class Deck:
         w = self.width if w is None else w
         tb, tf = textbox(slide, x, y, w, 0.50)
         _, r = para(tf, text, first=True)
-        style(r, size or self.theme.size("label", 26), self.theme.accent,
+        style(r, size or self.theme.size("label", 28), self.theme.accent,
               self.theme.sans, bold=True, spc=200, caps=True)
         return tb
 
@@ -377,7 +384,7 @@ class Deck:
                   self.theme.serif, bold=True, spc=90)
         tb2, tf2 = textbox(slide, self.margin, 5.04, 10.2, 0.6)
         _, r2 = para(tf2, spec.get("subtitle", ""), first=True)
-        style(r2, 30, self.theme.secondary, self.theme.serif)
+        style(r2, 28, self.theme.secondary, self.theme.serif)
         if spec.get("credit"):
             tb3, tf3 = textbox(slide, self.margin, 6.38, 10.0, 0.4)
             _, r3 = para(tf3, spec["credit"], first=True)
@@ -399,7 +406,7 @@ class Deck:
         sub = spec.get("subtitle", "")
         for i, line in enumerate(sub if isinstance(sub, list) else [sub]):
             _, r2 = para(tf2, line, first=(i == 0), line_spacing=1.18)
-            style(r2, 34, self.theme.secondary, self.theme.serif)
+            style(r2, self.theme.size("subtitle", 30), self.theme.secondary, self.theme.serif)
         self._notes(slide, spec.get("notes"))
         return slide
 
@@ -414,7 +421,7 @@ class Deck:
               self.theme.serif, bold=True)
         tb2, tf2 = textbox(slide, self.margin, 4.84, 10.6, 1.0)
         _, r2 = para(tf2, spec.get("subtitle", ""), first=True, line_spacing=1.18)
-        style(r2, 34, self.theme.secondary, self.theme.serif)
+        style(r2, self.theme.size("subtitle", 30), self.theme.secondary, self.theme.serif)
         self._notes(slide, spec.get("notes"))
         return slide
 
@@ -464,11 +471,11 @@ class Deck:
         for label, line in spec.get("points", []):
             t0, f0 = textbox(slide, self.margin, y, 5.9, 0.28)
             _, r0 = para(f0, label, first=True)
-            style(r0, 15, self.theme.accent, self.theme.sans, bold=True,
-                  spc=200, caps=True)
+            style(r0, 13, self.theme.accent, self.theme.sans, bold=True,
+                  spc=160, caps=True)
             t1, f1 = textbox(slide, self.margin, y + 0.32, 6.1, 0.55)
             _, r1 = para(f1, line, first=True)
-            style(r1, 26, self.theme.primary, self.theme.serif)
+            style(r1, 24, self.theme.primary, self.theme.serif, bold=True)
             y += 1.18
         self._notes(slide, spec.get("notes"))
         return slide

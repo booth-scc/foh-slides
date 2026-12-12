@@ -14,22 +14,21 @@
     "rule": "#3A3128"
   },
   "fonts": {
-    "serif": "Georgia",
-    "sans": "Arial"
+    "body": "Verdana",
+    "label": "Verdana"
   },
   "sizes": {
-    "title": 68,
-    "section": 54,
-    "subject": 78,
-    "closing": 34,
+    "title": 62,
+    "section": 50,
+    "subject": 72,
+    "closing": 32,
+    "label": 28,
+    "subtitle": 30,
     "scripture": [
-      46,
-      44,
       42,
-      40
-    ],
-    "label": 26,
-    "subtitle": 34
+      40,
+      38
+    ]
   },
   "type": {
     "body_weight": "bold",
@@ -37,6 +36,6 @@
     "max_lines": 7
   },
   "layout": {
-    "margin": 1.15
+    "margin": 1.05
   }
 }

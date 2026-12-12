@@ -37,15 +37,17 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 
 | Use | Font | Size |
 |---|---|---|
-| Scripture | Georgia **Bold** | 40–46 pt |
-| Reference (top of scripture slides) | Arial Bold, uppercase, +2 pt tracking | **26 pt** |
-| Message title | Georgia Bold | 68 pt |
-| Section title | Georgia Bold | 54 pt |
-| Subject ("The Donkey") | Georgia Bold | 78 pt |
-| Subtitle | Georgia Regular | 34 pt |
-| Labels (`DONKEY`, `SHEEP`) | Arial Bold, uppercase | 15 pt |
+| Scripture | Verdana **Bold** | 38–42 pt |
+| Reference (top of scripture slides) | Verdana Bold, uppercase, +1.6 pt tracking | **28 pt** |
+| Message title | Verdana Bold | 62 pt |
+| Section title | Verdana Bold | 50 pt |
+| Subject ("The Donkey") | Verdana Bold | 72 pt |
+| Subtitle | Verdana Regular | 30 pt |
+| Labels (`DONKEY`, `SHEEP`) | Verdana Bold, uppercase | 13 pt |
 
-Georgia and Arial ship with macOS and Windows, so the file travels. **No italics anywhere** — italic serif is the first thing to disappear on a projector, and it was the most common complaint on the first version of this deck.
+**Sans, one family.** Verdana was drawn for screen reading: large x-height, open apertures, generous spacing. It holds together on a phone stream and at the back of the room, which a high-contrast serif does not. It ships with macOS and Windows, so the file travels.
+
+**No italics anywhere.** Italic is the first thing to disappear at distance; it was the most common complaint on the first version of this deck.
 
 ### Layout
 
@@ -75,9 +77,9 @@ Add a slide by duplicating the closest pattern. Do not invent a new one mid-seri
 
 ## 4. Accessibility checklist
 
-- [ ] Body text is 40 pt or larger and bold.
+- [ ] Body text is 38 pt or larger and bold.
 - [ ] No more than 7 lines per slide.
-- [ ] No italics; no all-caps paragraphs.
+- [ ] Sans only; no italics; no all-caps paragraphs.
 - [ ] Text sits on near-black, never on busy artwork without a scrim.
 - [ ] Contrast is at least 4.5:1 (all colours above pass; `verify.py` checks every run).
 - [ ] Every slide has an explicit background fill, not just a full-bleed picture.

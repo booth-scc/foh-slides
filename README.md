@@ -54,7 +54,7 @@ examples/donkey-and-sheep/
 
 ## Requirements
 
-Python 3.9+, `python-pptx`, `pillow`, `pyyaml`, `pymupdf`, `numpy` (see `scripts/requirements.txt`). Georgia and Arial must be installed — they are on stock macOS and Windows.
+Python 3.9+, `python-pptx`, `pillow`, `pyyaml`, `pymupdf`, `numpy` (see `scripts/requirements.txt`). Verdana must be installed — it is on stock macOS and Windows.
 
 ## Private
 

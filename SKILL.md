@@ -61,12 +61,13 @@ Give the `.pptx`, the contact sheets, and one line of operator instructions: imp
 
 These are what make the deck readable in a room, and they are not stylistic preferences.
 
-- **Body text 40–46 pt, bold.** Regular-weight serif at 30–36 pt is the most common failure; it photographs fine and disappears on a projector.
+- **Body text 38–42 pt, bold, sans.** Verdana's large x-height and open apertures survive a phone stream and the back row; a light serif at 30–36 pt photographs fine and disappears on a projector.
 - **7 lines maximum.** Split the passage rather than shrink the type.
 - **Cream on near-black, one accent.** No pure white, no second accent colour.
 - **Explicit background on every slide.** A full-bleed picture is not a background: without `<p:bg>`, importers show the master's white underneath.
 - **Lettered labels, not progress markers.** No `1 / 2` counters on screen.
 - **Left-aligned, never justified.** No text over busy artwork without a scrim.
+- **Sans everywhere, no italics.** One family, one weight rule; italics and thin serifs are the first casualties at distance.
 - **Alt text on every picture.**
 
 ## Changing colours
