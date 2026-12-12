@@ -455,28 +455,29 @@ class Deck:
     def closing(self, spec):
         slide = self._new()
         self._image(slide, spec["image"], spec.get("alt"))
-        scrim = slide.shapes.add_picture(
-            self.scrim_path, 0, 0, width=Inches(SLIDE_W), height=Inches(SLIDE_H))
-        scrim._element.nvPicPr.cNvPr.set("descr", "Decorative gradient")
+        if spec.get("scrim", True):
+            scrim = slide.shapes.add_picture(
+                self.scrim_path, 0, 0, width=Inches(SLIDE_W), height=Inches(SLIDE_H))
+            scrim._element.nvPicPr.cNvPr.set("descr", "Decorative gradient")
 
-        self._kicker(slide, spec.get("kicker", "Take Home"), y=1.55)
-        hline(slide, self.margin, 2.06, 1.25, self.theme.accent, 1.0)
-        tb, tf = textbox(slide, self.margin, 2.32, 6.3, 1.75)
+        self._kicker(slide, spec.get("kicker", "Take Home"), y=1.02)
+        hline(slide, self.margin, 1.54, 1.25, self.theme.accent, 1.0)
+        tb, tf = textbox(slide, self.margin, 1.78, 11.2, 1.9)
         for i, line in enumerate(spec["title"]):
-            _, r = para(tf, line, first=(i == 0), line_spacing=1.02)
-            style(r, self.theme.size("closing", 34), self.theme.primary,
+            _, r = para(tf, line, first=(i == 0), line_spacing=1.0)
+            style(r, self.theme.size("closing", 50), self.theme.primary,
                   self.theme.serif, bold=True)
 
-        y = 4.42
+        y = 4.18
         for label, line in spec.get("points", []):
-            t0, f0 = textbox(slide, self.margin, y, 5.9, 0.28)
+            t0, f0 = textbox(slide, self.margin, y, 6.0, 0.32)
             _, r0 = para(f0, label, first=True)
-            style(r0, 13, self.theme.accent, self.theme.sans, bold=True,
+            style(r0, 16, self.theme.accent, self.theme.sans, bold=True,
                   spc=160, caps=True)
-            t1, f1 = textbox(slide, self.margin, y + 0.32, 6.1, 0.55)
+            t1, f1 = textbox(slide, self.margin, y + 0.36, 11.2, 0.7)
             _, r1 = para(f1, line, first=True)
-            style(r1, 24, self.theme.primary, self.theme.serif, bold=True)
-            y += 1.18
+            style(r1, 38, self.theme.primary, self.theme.serif, bold=True)
+            y += 1.34
         self._notes(slide, spec.get("notes"))
         return slide
 

@@ -228,8 +228,9 @@ slides:
   - type: closing
     kicker: Take Home
     title: ["The Manger’s Purpose", "Is the Cross"]
-    image: art/manger.jpg
-    alt: Wooden manger holding a sleeping infant, shaped like a cross
+    image: art/manger-dim.jpg
+    scrim: false
+    alt: Dimmed photograph of a wooden manger holding a sleeping infant, shaped like a cross
     points:
       - [Donkey, "Lay down your burden."]
       - [Sheep, "Listen for the Shepherd’s voice."]
