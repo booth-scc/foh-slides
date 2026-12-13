@@ -402,16 +402,16 @@ class Deck:
             name = " & ".join(t) if isinstance(t, list) else (t or "")
         statement = spec.get("statement") or spec.get("subtitle", "")
 
-        hline(slide, self.margin, 2.35, 1.25, self.theme.accent, 1.0)
-        tb, tf = textbox(slide, self.margin, 2.55, 11.2, 0.7)
+        tb, tf = textbox(slide, self.margin, 1.98, 11.2, 0.75)
         _, r = para(tf, name, first=True)
-        style(r, self.theme.size("name", 40), self.theme.secondary,
+        style(r, self.theme.size("name", 40), self.theme.accent,
               self.theme.serif, bold=True)
+        hline(slide, self.margin, 2.96, 1.25, self.theme.accent, 1.0)
 
         sizes = [56, 54, 52, 50, 48, 46, 44]
         size, _ = fit_size(self.theme, statement, 11.2, 2.2, sizes,
                            bold=True, max_lines=2)
-        tb2, tf2 = textbox(slide, self.margin, 3.34, 11.2, 2.3)
+        tb2, tf2 = textbox(slide, self.margin, 3.22, 11.2, 2.3)
         _, r2 = para(tf2, statement, first=True, line_spacing=1.06)
         style(r2, size, self.theme.primary, self.theme.serif, bold=True)
         self._notes(slide, spec.get("notes"))

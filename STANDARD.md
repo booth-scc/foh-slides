@@ -40,7 +40,7 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 | Scripture | Verdana **Bold** | 38–42 pt |
 | Reference (top of scripture slides) | Verdana Bold, uppercase, +1.6 pt tracking | **28 pt** |
 | Message title | Verdana Bold | 62 pt |
-| Section / subject name | Verdana Bold, **secondary colour** | 40 pt (scripture size) |
+| Section / subject name | Verdana Bold, **gold**, above the rule | 40 pt (scripture size) |
 | Statement | Verdana Bold | 54 pt |
 | Closing title | Verdana Bold | 54 pt |
 | Closing lines | Verdana Bold | 44 pt |
@@ -66,7 +66,7 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 
 1. **Opener** — full-bleed artwork, no text.
 2. **Title** — date kicker, gold rule, two-line title, subtitle, speaker.
-3. **Section** — gold rule, the section name at scripture size, then the statement at 54 pt. The sentence people should remember is the largest thing on the slide; the name is a label, so it sits in secondary colour. No kicker, no ordinal.
+3. **Section** — same anatomy as a scripture slide: the section name in gold *above* the rule, at scripture size, then the statement at 54 pt below it. The sentence people should remember is the largest thing on the slide; the name is a label, so it wears the reference colour. No kicker, no ordinal.
 4. **Subject** — same structure: `The Donkey` at 40 pt, `Carrying what we cannot bear alone.` at 54 pt.
 5. **Scripture** — reference + hairline, verse centred in the body area.
 6. **Image** — full-bleed photograph, no text.
