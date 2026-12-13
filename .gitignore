@@ -4,3 +4,5 @@ __pycache__/
 .foh-cache/
 examples/*/out/*.pptx
 examples/*/out/preview/slide-*.png
+examples/*/Slide-Cue-Sheet*.pdf
+examples/*/Slide-Cue-Sheet*.html

@@ -34,6 +34,9 @@ python scripts/build.py  examples/my-message/deck.yaml
 
 # 3. Check it before Sunday
 python scripts/verify.py examples/my-message/deck.yaml
+
+# 4. Print the operator's cue sheet
+python scripts/cue_sheet.py examples/my-message/cues.yaml
 ```
 
 `verify.py` writes `preview/slide-NN.png` and a contact sheet beside the deck, and exits non-zero if anything fails.
@@ -48,7 +51,7 @@ python scripts/verify.py examples/my-message/deck.yaml
 SKILL.md                 the agent-facing process
 STANDARD.md              the design standard
 themes/sanctuary.json    palette, type scale, limits
-scripts/                 inspect_source.py · build.py · verify.py
+scripts/                 inspect_source.py · build.py · verify.py · cue_sheet.py
 examples/donkey-and-sheep/
 ```
 

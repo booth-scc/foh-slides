@@ -1,0 +1,172 @@
+# Printed cue sheet for the operator.
+# Render: python scripts/cue_sheet.py examples/donkey-and-sheep/cues.yaml
+
+title: Slide Cue Sheet
+kicker: Front of House &middot; Operator
+subtitle: "What the Herd Heard — Part One: Donkey & Sheep"
+output: Slide-Cue-Sheet_2026-12-13
+
+meta:
+  Sunday: December 13, 2026
+  Speaker: Trent Renner
+  Deck: 29 slides
+
+preflight:
+  lead: Before you start
+  items:
+    - Advance on the cue, not the clock
+    - open the deck and confirm 29 slides
+    - presenter view on, notes pane visible
+    - test on the house screens (background must be black, not white)
+    - start on slide 1 and hold it through the welcome
+
+sections:
+  - name: Opener
+    page: 1
+    slides:
+      - n: "1"
+        type: ART
+        label: Artwork — donkey &amp; sheep
+        cue: Up before the service. Hold through the welcome and opening prayer. Advance only when Trent steps up.
+      - n: "2"
+        type: TITLE
+        label: WHAT THE HERD HEARD
+        cue: Advance as he says the title out loud.
+
+  - name: The Donkey
+    page: 1
+    slides:
+      - n: "3"
+        type: SECTION
+        label: The Burden &amp; The Shepherd
+        cue: Advance as he introduces the two halves. Hold while he frames them.
+      - n: "4"
+        type: SUBJECT
+        label: The Donkey
+        cue: Hold while he sets up the 90-mile trek. Advance before Luke 2.
+      - n: "5"
+        type: SCRIPTURE
+        label: Isaiah 9:6 &middot; 1/2
+        cue: Advance as he introduces the prophecy.
+      - n: "6"
+        type: SCRIPTURE
+        label: Isaiah 9:6 &middot; 2/2
+        cue: Advance at &ldquo;His government and its peace&rdquo;.
+      - n: "7"
+        type: SCRIPTURE
+        label: Luke 2:1&ndash;8 &middot; 1/3
+        cue: Advance when he starts the census.
+      - n: "8"
+        type: SCRIPTURE
+        label: Luke 2:1&ndash;8 &middot; 2/3
+        cue: Advance at &ldquo;And because Joseph&rdquo;.
+      - n: "9"
+        type: SCRIPTURE
+        label: Luke 2:1&ndash;8 &middot; 3/3
+        cue: Advance at &ldquo;He took with him Mary&rdquo;. Hold through the manger line.
+      - n: "10"
+        type: SCRIPTURE
+        label: Matthew 11:28&ndash;30 &middot; 1/2
+        cue: Advance at &ldquo;Come to Me&rdquo;.
+      - n: "11"
+        type: SCRIPTURE
+        label: Matthew 11:28&ndash;30 &middot; 2/2
+        cue: Advance at &ldquo;and you will find rest&rdquo;.
+      - n: "12"
+        type: SCRIPTURE
+        label: Galatians 6:2 &middot; 1/2
+        cue: Advance at &ldquo;Dear brothers and sisters&rdquo;.
+      - n: "13"
+        type: SCRIPTURE
+        label: Galatians 6:2 &middot; 2/2
+        cue: Advance at &ldquo;And be careful&rdquo;.
+      - n: "14"
+        type: SCRIPTURE
+        label: Luke 10:27
+        cue: Advance for the Great Commandment. Let it sit &mdash; do not jump to the image early.
+      - n: "15"
+        type: IMAGE
+        label: Cross &mdash; NEIGHBOR / LORD
+        cue: "<b>Advance as he finishes &ldquo;love your neighbor as yourself.&rdquo;</b> Hold in silence at least 10 seconds."
+
+  - name: The Sheep
+    page: 2
+    slides:
+      - n: "16"
+        type: SUBJECT
+        label: The Sheep
+        cue: "Advance when he turns: &ldquo;Now&hellip; the sheep.&rdquo;"
+      - n: "17"
+        type: SCRIPTURE
+        label: Luke 15:4&ndash;7 &middot; 1/3
+        cue: Advance at &ldquo;If a man has a hundred sheep&rdquo;.
+      - n: "18"
+        type: SCRIPTURE
+        label: Luke 15:4&ndash;7 &middot; 2/3
+        cue: Advance at &ldquo;And when he has found it&rdquo;.
+      - n: "19"
+        type: SCRIPTURE
+        label: Luke 15:4&ndash;7 &middot; 3/3
+        cue: Advance at &ldquo;In the same way&rdquo;.
+      - n: "20"
+        type: SCRIPTURE
+        label: John 10:11&ndash;16 &middot; 1/4
+        cue: Advance at &ldquo;I am the good shepherd&rdquo;.
+      - n: "21"
+        type: SCRIPTURE
+        label: John 10:11&ndash;16 &middot; 2/4
+        cue: Advance at &ldquo;And so the wolf attacks&rdquo;.
+      - n: "22"
+        type: SCRIPTURE
+        label: John 10:11&ndash;16 &middot; 3/4
+        cue: Advance at &ldquo;I know my own sheep&rdquo;.
+      - n: "23"
+        type: SCRIPTURE
+        label: John 10:11&ndash;16 &middot; 4/4
+        cue: Advance at &ldquo;I have other sheep too&rdquo;.
+      - n: "24"
+        type: SCRIPTURE
+        label: John 1:29
+        cue: Advance at &ldquo;Look! The Lamb of God&rdquo;.
+      - n: "25"
+        type: SCRIPTURE
+        label: John 10:27&ndash;28
+        cue: Advance for &ldquo;My sheep listen to my voice&rdquo;.
+      - n: "26"
+        type: SCRIPTURE
+        label: Isaiah 53:6
+        cue: Advance for &ldquo;All of us, like sheep&rdquo;.
+      - n: "27"
+        type: SCRIPTURE
+        label: Luke 2:10&ndash;11
+        cue: Advance at &ldquo;Don&rsquo;t be afraid!&rdquo; &mdash; the angel&rsquo;s announcement.
+
+  - name: Close
+    page: 2
+    slides:
+      - n: "28"
+        type: CLOSING
+        label: The Manger&rsquo;s Purpose Is the Cross
+        cue: "<b>Advance when he lands the take-home.</b> Hold through prayer and response."
+      - n: "29"
+        type: IMAGE
+        label: Manger &mdash; no text
+        cue: Optional. Only if he ends on the picture. Safe to skip.
+
+boxes:
+  - title: Quick jumps
+    items:
+      - "<b>16</b> — The Sheep (start of second half)"
+      - "<b>15</b> — the cross image (silence)"
+      - "<b>28</b> — take home, hold through prayer"
+      - "<b>29</b> — manger image, optional"
+  - title: If something goes wrong
+    items:
+      - "<b>B</b> — black the screen (PowerPoint)"
+      - "<b>Esc</b> — leave the slideshow"
+      - "Lost the thread? Go to the next <b>subject</b> or <b>take home</b> slide."
+      - "Scripture slides are sequential; skipping one only skips that block."
+
+footer:
+  left: What the Herd Heard — Part One &nbsp;&middot;&nbsp; FOH cue sheet
+  right: "Page 2 of 2 &nbsp;&middot;&nbsp; Operator: ______________________"

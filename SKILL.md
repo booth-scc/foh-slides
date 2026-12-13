@@ -57,6 +57,16 @@ python scripts/verify.py examples/donkey-and-sheep/deck.yaml
 
 Give the `.pptx`, the contact sheets, and one line of operator instructions: import into ProPresenter, text is in the notes pane, backgrounds are baked in. Mention anything you changed in the source text (typos, citations, splits).
 
+Then write the cue sheet for whoever runs the screens:
+
+```bash
+python scripts/cue_sheet.py examples/donkey-and-sheep/cues.yaml
+```
+
+One row per slide, cues written as *the words to listen for* rather than timings — the pastor will not hit a clock. Mark the two or three slides that need a hold, and put quick jumps and the black-screen key on the sheet. It prints Letter, two pages, light paper.
+
+**Done when:** the cue sheet covers every slide number in the deck and every hold has an explicit instruction.
+
 ## Hard rules
 
 These are what make the deck readable in a room, and they are not stylistic preferences.
@@ -89,8 +99,9 @@ Keep `primary` near-white and `accent` saturated; everything else follows. `veri
 | `scripts/inspect_source.py` | PDF → colour-classified inventory, optional image extraction |
 | `scripts/build.py` | Manifest → `.pptx` (patterns, auto-fit, backgrounds, notes) |
 | `scripts/verify.py` | Previews + accessibility/layout audit |
+| `scripts/cue_sheet.py` | Print cue sheet (HTML → PDF) from a cues YAML |
 | `themes/sanctuary.json` | Default palette, type scale, limits |
 | `STANDARD.md` | The design standard, rationale, and accessibility checklist |
-| `examples/donkey-and-sheep/` | A complete deck: manifest, artwork, built output |
+| `examples/donkey-and-sheep/` | A complete deck: manifest, cue sheet, artwork, built output |
 
 Requirements: `pip install -r scripts/requirements.txt`.
