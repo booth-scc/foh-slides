@@ -43,8 +43,7 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 | Section / subject name | Verdana Bold, **gold**, above the rule | 40 pt (scripture size) |
 | Statement | Verdana Bold | 54 pt |
 | Closing title | Verdana Bold | 54 pt |
-| Closing lines | Verdana Bold | 44 pt |
-| Labels (`DONKEY`, `SHEEP`) | Verdana Bold, uppercase | 18 pt |
+| Closing lines | Verdana Bold | 44 pt (never smaller than scripture) |
 
 **Sans, one family.** Verdana was drawn for screen reading: large x-height, open apertures, generous spacing. It holds together on a phone stream and at the back of the room, which a high-contrast serif does not. It ships with macOS and Windows, so the file travels.
 
@@ -70,7 +69,7 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 4. **Subject** — same structure: `The Donkey` at 40 pt, `Carrying what we cannot bear alone.` at 54 pt.
 5. **Scripture** — reference + hairline, verse centred in the body area.
 6. **Image** — full-bleed photograph, no text.
-7. **Closing** — dimmed artwork full-bleed, full-width type: 54 pt title plus two 44 pt imperatives. The take-home gets the largest type in the deck, and the artwork is dark enough that the text can run across it (worst-case contrast 8:1).
+7. **Closing** — dimmed artwork full-bleed, full-width type: 54 pt title plus two 44 pt imperatives. No captions or labels here — anything on this slide must be at least as large as scripture. The take-home gets the largest type in the deck, and the artwork is dark enough that the text can run across it (worst-case contrast 8:1).
 8. **Image only** — the same artwork at full brightness with no type, for prayer or response. Always include one after the closing so the pastor can end on the picture.
 
 Add a slide by duplicating the closest pattern. Do not invent a new one mid-series.

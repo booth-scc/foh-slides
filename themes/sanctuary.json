@@ -30,7 +30,8 @@
       38
     ],
     "statement": 54,
-    "name": 40
+    "name": 40,
+    "closing_line": 44
   },
   "type": {
     "body_weight": "bold",

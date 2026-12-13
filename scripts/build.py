@@ -466,16 +466,13 @@ class Deck:
             style(r, self.theme.size("closing", 54), self.theme.primary,
                   self.theme.serif, bold=True)
 
-        y = 4.02
-        for label, line in spec.get("points", []):
-            t0, f0 = textbox(slide, self.margin, y, 6.0, 0.32)
-            _, r0 = para(f0, label, first=True)
-            style(r0, 18, self.theme.accent, self.theme.sans, bold=True,
-                  spc=140, caps=True)
-            t1, f1 = textbox(slide, self.margin, y + 0.36, 11.2, 0.9)
+        y = 4.16
+        for line in spec.get("points", []):
+            t1, f1 = textbox(slide, self.margin, y, 11.3, 0.95)
             _, r1 = para(f1, line, first=True)
-            style(r1, 44, self.theme.primary, self.theme.serif, bold=True)
-            y += 1.38
+            style(r1, self.theme.size("closing_line", 44), self.theme.primary,
+                  self.theme.serif, bold=True)
+            y += 1.24
         self._notes(slide, spec.get("notes"))
         return slide
 
