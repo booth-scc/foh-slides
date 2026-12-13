@@ -42,6 +42,14 @@ Split scripture at sentence boundaries so each slide holds at most **7 lines** a
 
 **Done when:** every `[SCREEN]` span appears in a slide, every `[NOTES]` span appears in some slide's `notes`, and the reference is attached to every scripture slide.
 
+If the deck comes back edited — someone else's pass, or a round-trip through Google Slides — do not rebuild it and lose their text. Normalise it instead:
+
+```bash
+python scripts/normalize.py "edited.pptx" "normalised.pptx"
+```
+
+It keeps every word, then restores the scale: scripture 42/40/38, references 28 with tracking, subject name 40 gold above the rule, statements 54, list items 54, left-aligned. It prints what it changed, so you can report the drift rather than silently fixing it.
+
 ### 4. Build and verify
 
 ```bash
@@ -100,6 +108,7 @@ Keep `primary` near-white and `accent` saturated; everything else follows. `veri
 | `scripts/build.py` | Manifest → `.pptx` (patterns, auto-fit, backgrounds, notes) |
 | `scripts/verify.py` | Previews + accessibility/layout audit |
 | `scripts/cue_sheet.py` | Print cue sheet (HTML → PDF) from a cues YAML |
+| `scripts/normalize.py` | Bring an externally edited deck back to the type scale |
 | `themes/sanctuary.json` | Default palette, type scale, limits |
 | `STANDARD.md` | The design standard, rationale, and accessibility checklist |
 | `examples/donkey-and-sheep/` | A complete deck: manifest, cue sheet, artwork, built output |
