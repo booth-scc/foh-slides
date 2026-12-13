@@ -14,11 +14,11 @@ meta:
 preflight:
   lead: Before you start
   items:
-    - Advance on the cue, not the clock
-    - open the deck and confirm 29 slides
-    - presenter view on, notes pane visible
-    - test on the house screens (background must be black, not white)
-    - start on slide 1 and hold it through the welcome
+    - This deck is the <b>sermon only</b> &mdash; not the welcome or worship
+    - advance on the cue, not the clock
+    - confirm 29 slides; standby on slide 1
+    - presenter view on
+    - "test screens — background black, not white"
 
 sections:
   - name: Opener
@@ -27,7 +27,7 @@ sections:
       - n: "1"
         type: ART
         label: Artwork — donkey &amp; sheep
-        cue: Up before the service. Hold through the welcome and opening prayer. Advance only when Trent steps up.
+        cue: "<b>Cue when Trent steps up to preach</b> &mdash; not during the welcome or worship. Hold his opening; advance at the title."
       - n: "2"
         type: TITLE
         label: WHAT THE HERD HEARD

@@ -47,7 +47,7 @@ CSS = """
     font-size: 7.2pt; letter-spacing: .13em; text-transform: uppercase; color: #6b5c46;
     text-align: left; padding: 0 7pt 3pt; border-bottom: .8pt solid #d8cfbf; font-weight: 700;
   }
-  td { padding: 6.4pt 7pt; border-bottom: .5pt solid #e7e0d4; vertical-align: top; }
+  td { padding: 5.8pt 7pt; border-bottom: .5pt solid #e7e0d4; vertical-align: top; }
   tr { page-break-inside: avoid; }
   .num { width: 30pt; font-weight: 700; font-size: 13pt; }
   .kind { width: 66pt; font-size: 7.3pt; letter-spacing: .1em; font-weight: 700; color: #8a6a30; padding-top: 7pt; }
