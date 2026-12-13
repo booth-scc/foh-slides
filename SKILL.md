@@ -63,7 +63,7 @@ Then write the cue sheet for whoever runs the screens:
 python scripts/cue_sheet.py examples/donkey-and-sheep/cues.yaml
 ```
 
-One row per slide, cues written as *the words to listen for* rather than timings — the pastor will not hit a clock. Mark the two or three slides that need a hold, and put quick jumps and the black-screen key on the sheet. It prints Letter, two pages, light paper. Say at the top that the sheet covers the **sermon segment only** — not the welcome, worship, or announcements — and cue slide 1 off the pastor stepping up, not the start of the service.
+One row per slide, cues written as *the words to listen for* rather than timings — the pastor will not hit a clock. Mark the two or three slides that need a hold. Keep the sheet to header + rows: no setup paragraph, no glossary. Scope goes in the first cue ("cue when he steps up to preach, not during the welcome") and in the standard; operator keys go in the bottom box. It prints Letter, two pages, light paper.
 
 **Done when:** the cue sheet covers every slide number in the deck and every hold has an explicit instruction.
 
