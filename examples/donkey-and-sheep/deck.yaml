@@ -19,9 +19,9 @@ slides:
       Hold this slide through the opening greeting, then advance.
 
   - type: title
-    kicker: Message One · December 13, 2026
+    kicker: December 13, 2026
     title: ["WHAT THE", "HERD HEARD"]
-    subtitle: Donkey & Sheep · Part One
+    subtitle: Part One · Donkey & Sheep
     credit: Trent Renner
     notes: |
       Say the title out loud as it lands: "What the Herd Heard."
@@ -34,16 +34,14 @@ slides:
       (This paragraph was white text in the working deck, so it stays in the notes, not on the screen.)
 
   - type: section
-    kicker: Part One
-    title: ["The Burden &", "The Shepherd"]
-    subtitle: ["God meets us in our heavy lifting", "and our wandering."]
+    name: The Burden & The Shepherd
+    statement: God meets us in our heavy lifting and our wandering.
     notes: |
       Part One framing. Two members of the herd, two invitations: the donkey (the burden) and the sheep (the wandering).
 
   - type: subject
-    kicker: First
-    title: The Donkey
-    subtitle: Carrying what we cannot bear alone.
+    name: The Donkey
+    statement: Carrying what we cannot bear alone.
     notes: |
       THE DONKEY — Gift & Use: built for endurance, sure-footed on rough terrain, designed to carry heavy loads
       over long distances. Often overlooked or seen as stubborn, yet essential for everyday survival in the
@@ -130,16 +128,15 @@ slides:
       Advance to the image while the verse is still being read.
 
   - type: image
-    image: art/cross.jpg
+    image: art/cross-lit.jpg
     alt: A rough wooden cross in a stable, carved with the words NEIGHBOR and LORD
     notes: |
       Silent visual. Love the Lord (vertical beam) and love your neighbor (horizontal beam).
       Hold in silence for several seconds.
 
   - type: subject
-    kicker: Second
-    title: The Sheep
-    subtitle: Vulnerable without a voice to guide them.
+    name: The Sheep
+    statement: Vulnerable without a voice to guide them.
     notes: |
       THE SHEEP — Gift & Use: wool for warmth, milk for nourishment, and the unblemished sacrifice for atonement.
       Naturally defenseless, nearsighted, and prone to wander off without a shepherd.
@@ -241,3 +238,10 @@ slides:
       Remember these critical things by the image of the cross and the manger combined.
 
       Close in prayer. Hold this slide through the response.
+
+  - type: image
+    image: art/manger.jpg
+    alt: Wooden manger holding a sleeping infant, shaped like a cross — no text
+    notes: |
+      Image only. Hold here for prayer or response if you would rather end on the picture
+      than on the take-home text. Safe to skip.

@@ -21,14 +21,16 @@
     "title": 62,
     "section": 50,
     "subject": 72,
-    "closing": 50,
+    "closing": 54,
     "label": 28,
     "subtitle": 30,
     "scripture": [
       42,
       40,
       38
-    ]
+    ],
+    "statement": 54,
+    "name": 40
   },
   "type": {
     "body_weight": "bold",

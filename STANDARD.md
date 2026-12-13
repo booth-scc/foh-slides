@@ -40,12 +40,11 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 | Scripture | Verdana **Bold** | 38–42 pt |
 | Reference (top of scripture slides) | Verdana Bold, uppercase, +1.6 pt tracking | **28 pt** |
 | Message title | Verdana Bold | 62 pt |
-| Section title | Verdana Bold | 50 pt |
-| Subject ("The Donkey") | Verdana Bold | 72 pt |
-| Subtitle | Verdana Regular | 30 pt |
-| Closing title | Verdana Bold | 50 pt |
-| Closing lines | Verdana Bold | 38 pt |
-| Labels (`DONKEY`, `SHEEP`) | Verdana Bold, uppercase | 13 pt |
+| Section / subject name | Verdana Bold, **secondary colour** | 40 pt (scripture size) |
+| Statement | Verdana Bold | 54 pt |
+| Closing title | Verdana Bold | 54 pt |
+| Closing lines | Verdana Bold | 44 pt |
+| Labels (`DONKEY`, `SHEEP`) | Verdana Bold, uppercase | 18 pt |
 
 **Sans, one family.** Verdana was drawn for screen reading: large x-height, open apertures, generous spacing. It holds together on a phone stream and at the back of the room, which a high-contrast serif does not. It ships with macOS and Windows, so the file travels.
 
@@ -67,13 +66,16 @@ Every text colour clears WCAG AA (4.5:1) with room to spare. Gold and cream are 
 
 1. **Opener** — full-bleed artwork, no text.
 2. **Title** — date kicker, gold rule, two-line title, subtitle, speaker.
-3. **Section** — kicker, rule, two-line title, subtitle (one or two balanced lines).
-4. **Subject** — `First / The Donkey`, `Second / The Sheep`.
+3. **Section** — gold rule, the section name at scripture size, then the statement at 54 pt. The sentence people should remember is the largest thing on the slide; the name is a label, so it sits in secondary colour. No kicker, no ordinal.
+4. **Subject** — same structure: `The Donkey` at 40 pt, `Carrying what we cannot bear alone.` at 54 pt.
 5. **Scripture** — reference + hairline, verse centred in the body area.
 6. **Image** — full-bleed photograph, no text.
-7. **Closing** — dimmed artwork full-bleed, full-width type: 50 pt title plus two 38 pt imperatives. The take-home gets the largest type in the deck, and the artwork is dark enough that the text can run across it (worst-case contrast 8:1).
+7. **Closing** — dimmed artwork full-bleed, full-width type: 54 pt title plus two 44 pt imperatives. The take-home gets the largest type in the deck, and the artwork is dark enough that the text can run across it (worst-case contrast 8:1).
+8. **Image only** — the same artwork at full brightness with no type, for prayer or response. Always include one after the closing so the pastor can end on the picture.
 
 Add a slide by duplicating the closest pattern. Do not invent a new one mid-series.
+
+When a photograph needs help carrying meaning (carved lettering, a dark subject), lift *only* the subject: a feathered mask on the object, not a global contrast curve, and never a rectangle. A straight mask edge reads as a panel seam on a projected image.
 
 ---
 

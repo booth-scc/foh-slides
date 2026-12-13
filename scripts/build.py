@@ -392,38 +392,36 @@ class Deck:
         self._notes(slide, spec.get("notes"))
         return slide
 
-    def section(self, spec):
+    def _statement(self, spec):
+        """A name at scripture size, then the sentence people should remember."""
         slide = self._new()
         self._bg(slide)
-        self._kicker(slide, spec.get("kicker", ""), y=2.02)
-        hline(slide, self.margin, 2.58, 1.25, self.theme.accent, 1.0)
-        tb, tf = textbox(slide, self.margin, 2.84, 11.0, 2.0)
-        for i, line in enumerate(spec["title"]):
-            _, r = para(tf, line, first=(i == 0), line_spacing=1.02)
-            style(r, self.theme.size("section", 54), self.theme.primary,
-                  self.theme.serif, bold=True)
-        tb2, tf2 = textbox(slide, self.margin, 5.12, 10.6, 1.5)
-        sub = spec.get("subtitle", "")
-        for i, line in enumerate(sub if isinstance(sub, list) else [sub]):
-            _, r2 = para(tf2, line, first=(i == 0), line_spacing=1.18)
-            style(r2, self.theme.size("subtitle", 30), self.theme.secondary, self.theme.serif)
+        name = spec.get("name")
+        if not name:
+            t = spec.get("title")
+            name = " & ".join(t) if isinstance(t, list) else (t or "")
+        statement = spec.get("statement") or spec.get("subtitle", "")
+
+        hline(slide, self.margin, 2.35, 1.25, self.theme.accent, 1.0)
+        tb, tf = textbox(slide, self.margin, 2.55, 11.2, 0.7)
+        _, r = para(tf, name, first=True)
+        style(r, self.theme.size("name", 40), self.theme.secondary,
+              self.theme.serif, bold=True)
+
+        sizes = [56, 54, 52, 50, 48, 46, 44]
+        size, _ = fit_size(self.theme, statement, 11.2, 2.2, sizes,
+                           bold=True, max_lines=2)
+        tb2, tf2 = textbox(slide, self.margin, 3.34, 11.2, 2.3)
+        _, r2 = para(tf2, statement, first=True, line_spacing=1.06)
+        style(r2, size, self.theme.primary, self.theme.serif, bold=True)
         self._notes(slide, spec.get("notes"))
         return slide
 
+    def section(self, spec):
+        return self._statement(spec)
+
     def subject(self, spec):
-        slide = self._new()
-        self._bg(slide)
-        self._kicker(slide, spec.get("kicker", ""), y=2.16)
-        hline(slide, self.margin, 2.72, 1.25, self.theme.accent, 1.0)
-        tb, tf = textbox(slide, self.margin, 2.96, 11.0, 1.5)
-        _, r = para(tf, spec["title"], first=True)
-        style(r, self.theme.size("subject", 78), self.theme.primary,
-              self.theme.serif, bold=True)
-        tb2, tf2 = textbox(slide, self.margin, 4.84, 10.6, 1.0)
-        _, r2 = para(tf2, spec.get("subtitle", ""), first=True, line_spacing=1.18)
-        style(r2, self.theme.size("subtitle", 30), self.theme.secondary, self.theme.serif)
-        self._notes(slide, spec.get("notes"))
-        return slide
+        return self._statement(spec)
 
     def scripture(self, spec):
         slide = self._new()
@@ -465,19 +463,19 @@ class Deck:
         tb, tf = textbox(slide, self.margin, 1.78, 11.2, 1.9)
         for i, line in enumerate(spec["title"]):
             _, r = para(tf, line, first=(i == 0), line_spacing=1.0)
-            style(r, self.theme.size("closing", 50), self.theme.primary,
+            style(r, self.theme.size("closing", 54), self.theme.primary,
                   self.theme.serif, bold=True)
 
-        y = 4.18
+        y = 4.02
         for label, line in spec.get("points", []):
             t0, f0 = textbox(slide, self.margin, y, 6.0, 0.32)
             _, r0 = para(f0, label, first=True)
-            style(r0, 16, self.theme.accent, self.theme.sans, bold=True,
-                  spc=160, caps=True)
-            t1, f1 = textbox(slide, self.margin, y + 0.36, 11.2, 0.7)
+            style(r0, 18, self.theme.accent, self.theme.sans, bold=True,
+                  spc=140, caps=True)
+            t1, f1 = textbox(slide, self.margin, y + 0.36, 11.2, 0.9)
             _, r1 = para(f1, line, first=True)
-            style(r1, 38, self.theme.primary, self.theme.serif, bold=True)
-            y += 1.34
+            style(r1, 44, self.theme.primary, self.theme.serif, bold=True)
+            y += 1.38
         self._notes(slide, spec.get("notes"))
         return slide
 
