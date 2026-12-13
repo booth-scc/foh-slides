@@ -47,7 +47,7 @@ CSS = """
     font-size: 7.2pt; letter-spacing: .13em; text-transform: uppercase; color: #6b5c46;
     text-align: left; padding: 0 7pt 3pt; border-bottom: .8pt solid #d8cfbf; font-weight: 700;
   }
-  td { padding: 5.8pt 7pt; border-bottom: .5pt solid #e7e0d4; vertical-align: top; }
+  td { padding: 7pt 7pt; border-bottom: .5pt solid #e7e0d4; vertical-align: top; }
   tr { page-break-inside: avoid; }
   .num { width: 30pt; font-weight: 700; font-size: 13pt; }
   .kind { width: 66pt; font-size: 7.3pt; letter-spacing: .1em; font-weight: 700; color: #8a6a30; padding-top: 7pt; }
@@ -104,6 +104,14 @@ def build_html(data):
             pages.append({"page": sec.get("page", 1), "sections": []})
         pages[-1]["sections"].append(sec)
 
+    boxes_html = ""
+    if data.get("boxes"):
+        boxes = "".join(
+            f'<div class="box"><h3>{b["title"]}</h3><ul>'
+            + "".join(f"<li>{i}</li>" for i in b["items"]) + "</ul></div>"
+            for b in data["boxes"])
+        boxes_html = f'<div class="boxes">{boxes}</div>'
+
     body = []
     for i, page in enumerate(pages):
         if i == 0:
@@ -125,17 +133,12 @@ def build_html(data):
             body.append(f'<tr class="{cls}"><td colspan="4">{sec["name"]}</td></tr>')
             body.extend(row(s) for s in sec["slides"])
         body.append('</tbody></table>')
-
-    if data.get("boxes"):
-        boxes = "".join(
-            f'<div class="box"><h3>{b["title"]}</h3><ul>'
-            + "".join(f"<li>{i}</li>" for i in b["items"]) + "</ul></div>"
-            for b in data["boxes"])
-        body.append(f'<div class="boxes">{boxes}</div>')
-
-    foot = data.get("footer") or {}
-    body.append(f'<div class="foot"><span>{foot.get("left", "")}</span>'
-                f'<span>{foot.get("right", "")}</span></div>')
+        if i == len(pages) - 1 and boxes_html:
+            body.append(boxes_html)
+        foot = data.get("footer") or {}
+        body.append(f'<div class="foot"><span>{foot.get("left", "")}</span>'
+                    f'<span>Page {i + 1} of {len(pages)}'
+                    f' &nbsp;&middot;&nbsp; Operator: ______________________</span></div>')
 
     return ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             f"<title>{data['title']}</title><style>{CSS}</style></head><body>"

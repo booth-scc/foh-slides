@@ -11,14 +11,6 @@ meta:
   Speaker: Trent Renner
   Deck: 29 slides
 
-preflight:
-  lead: Before you start
-  items:
-    - This deck is the <b>sermon only</b> &mdash; not the welcome or worship
-    - "imported into ProPresenter — confirm 29 slides and black backgrounds"
-    - advance on the cue, not the clock
-    - check the house screens and the stage display
-    - <b>speaker notes do not import</b> into ProPresenter
 
 sections:
   - name: Opener
@@ -168,5 +160,4 @@ boxes:
       - "Scripture slides are sequential; skipping one only skips that block."
 
 footer:
-  left: What the Herd Heard — Part One &nbsp;&middot;&nbsp; FOH cue sheet
-  right: "Page 2 of 2 &nbsp;&middot;&nbsp; Operator: ______________________"
+  left: What the Herd Heard &nbsp;&middot;&nbsp; FOH cue sheet
