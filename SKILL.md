@@ -55,7 +55,7 @@ python scripts/verify.py examples/donkey-and-sheep/deck.yaml
 
 ### 5. Hand off
 
-Give the `.pptx`, the contact sheets, and one line of operator instructions: import into ProPresenter, text is in the notes pane, backgrounds are baked in. Mention anything you changed in the source text (typos, citations, splits).
+Give the `.pptx`, the contact sheets, and one line of operator instructions: import into ProPresenter, backgrounds are baked in, and **speaker notes do not survive that import** — PowerPoint-only. If the team presents from ProPresenter, ask whether the pastor needs the notes as a separate printed outline. Mention anything you changed in the source text (typos, citations, splits).
 
 Then write the cue sheet for whoever runs the screens:
 

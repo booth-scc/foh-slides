@@ -98,7 +98,7 @@ A slide whose background is only a full-bleed picture has **no** background fill
 
 If a deck still imports white, the importer is reading the theme rather than the slide; set the background on the theme's `bg1` as well.
 
-Notes live in the speaker-notes pane and survive the import; they are for the operator's monitor, not the house screens.
+Notes live in the speaker-notes pane, but ProPresenter drops them on import — they only exist when the deck is opened in PowerPoint. If ProPresenter is the presentation tool, plan a separate notes document for the pastor.
 
 ---
 

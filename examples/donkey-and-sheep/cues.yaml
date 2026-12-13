@@ -15,10 +15,10 @@ preflight:
   lead: Before you start
   items:
     - This deck is the <b>sermon only</b> &mdash; not the welcome or worship
+    - "imported into ProPresenter — confirm 29 slides and black backgrounds"
     - advance on the cue, not the clock
-    - confirm 29 slides; standby on slide 1
-    - presenter view on
-    - "test screens — background black, not white"
+    - check the house screens and the stage display
+    - <b>speaker notes do not import</b> into ProPresenter
 
 sections:
   - name: Opener
@@ -160,11 +160,11 @@ boxes:
       - "<b>15</b> — the cross image (silence)"
       - "<b>28</b> — take home, hold through prayer"
       - "<b>29</b> — manger image, optional"
-  - title: If something goes wrong
+  - title: In ProPresenter
     items:
-      - "<b>B</b> — black the screen (PowerPoint)"
-      - "<b>Esc</b> — leave the slideshow"
-      - "Lost the thread? Go to the next <b>subject</b> or <b>take home</b> slide."
+      - "<b>Clear</b> — takes the slide off screen; use it between movements"
+      - "<b>&larr; / &rarr;</b> or click — previous / next slide"
+      - "Lost the thread? Jump to the next <b>subject</b> or <b>take home</b> slide."
       - "Scripture slides are sequential; skipping one only skips that block."
 
 footer:
