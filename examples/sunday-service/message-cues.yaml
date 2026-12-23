@@ -1,0 +1,48 @@
+# Printed cue sheet for the sermon deck ONLY (message.yaml).
+# Service elements (songs, welcome, scripture, closing) do not get cue sheets.
+# Render: python scripts/cue_sheet.py examples/sunday-service/message-cues.yaml
+
+title: Sermon Cue Sheet
+kicker: Front of House &middot; Operator
+subtitle: "The Shepherd Psalm — Psalm 23"
+output: out/Message Cue Sheet
+
+meta:
+  Sunday: A Sunday in Ordinary Time
+  Speaker: Pastor
+  Deck: 4 slides
+
+sections:
+  - name: Message
+    page: 1
+    slides:
+      - n: "1"
+        type: TITLE
+        label: THE SHEPHERD PSALM
+        cue: "<b>Cue when the pastor steps up to preach</b> &mdash; not during the song or welcome. Hold his opening; advance as he says the title out loud."
+      - n: "2"
+        type: SECTION
+        label: The Shepherd Provides
+        cue: Advance as he moves into the first point. Hold while he teaches.
+      - n: "3"
+        type: SCRIPTURE
+        label: Psalm 23:1&ndash;3
+        cue: "<b>Advance when he reads Psalm 23.</b> Hold through &ldquo;He restores my soul.&rdquo;"
+      - n: "4"
+        type: CLOSING
+        label: The Lord Is My Shepherd
+        cue: "<b>Advance as he lands the take-home.</b> Hold through prayer and response."
+
+boxes:
+  - title: In ProPresenter
+    items:
+      - "<b>Clear</b> takes the slide off screen; use it between movements"
+      - "<b>&larr; / &rarr;</b> or click &mdash; previous / next slide"
+      - "Backgrounds are baked into this sermon deck &mdash; no background action needed"
+  - title: Scope
+    items:
+      - "This cue sheet covers the <b>sermon deck only</b> (4 slides)."
+      - "Songs, welcome, scripture readings and other service decks have no cue sheet."
+
+footer:
+  left: Sunday Service &nbsp;&middot;&nbsp; Sermon cue sheet

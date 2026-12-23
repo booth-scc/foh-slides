@@ -1,0 +1,92 @@
+{
+  "name": "CMG Scripture (ProPresenter)",
+  "mode": "transparent",
+  "align": "left",
+  "ink": {
+    "primary": "#FBF7EE",
+    "secondary": "#C6BAA6",
+    "muted": "#94897A",
+    "accent": "#E9C46A",
+    "rule": "#3A3128"
+  },
+  "contrast_bg": "#101827",
+  "fonts": {
+    "body": "CMG Sans",
+    "label": "CMG Sans"
+  },
+  "sizes": {
+    "label": 25,
+    "subline": 28,
+    "song": 48,
+    "statement_min": 44,
+    "statement_max": 140,
+    "closing": 54,
+    "closing_line": 44
+  },
+  "type": {
+    "body_weight": "bold",
+    "uppercase": true,
+    "align": "left",
+    "scripture_line": 1.1,
+    "statement_line": 1.24,
+    "song_line": 1.0625,
+    "label_tracking": 120,
+    "subline_tracking": 220,
+    "max_lines": 6,
+    "song_max_lines": 2
+  },
+  "layout": {
+    "margin": 0.8,
+    "label": {
+      "x": 1.05,
+      "y": 0.36,
+      "w": 10.4,
+      "h": 0.55
+    },
+    "label_rule": {
+      "x": 1.05,
+      "y": 0.98,
+      "w": 1.25,
+      "h": 0.014
+    },
+    "statement": {
+      "x": 1.05,
+      "y": 0.94,
+      "w": 11.45,
+      "h": 5.62
+    },
+    "statement_subline": {
+      "x": 1.05,
+      "y": 0.75,
+      "w": 11.45,
+      "h": 4.7
+    },
+    "bar": {
+      "x": 0.78,
+      "w": 0.045,
+      "pad": 0.06
+    },
+    "rule": {
+      "x": 5.9165,
+      "y": 5.7,
+      "w": 1.5,
+      "h": 0.02
+    },
+    "subline": {
+      "x": 1.05,
+      "y": 6.02,
+      "w": 11.45,
+      "h": 0.5
+    },
+    "song": {
+      "x": 0.55,
+      "y": 4.78,
+      "w": 12.23,
+      "h": 2.36
+    }
+  },
+  "notes": {
+    "background": "Transparent slide in PowerPoint. In ProPresenter, play the presentation's motion background once on slide 1 (Background layer, Loop).",
+    "comment": "Scripture-reading profile: left-aligned body with a gold vertical bar; the reference label sits top-left with a short gold rule on the final slide of the reading only."
+  }
+}

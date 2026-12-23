@@ -1,0 +1,50 @@
+# Mini whole-service example.
+# Build:  python scripts/build_service.py  examples/sunday-service/service.yaml
+# Verify: python scripts/verify_service.py examples/sunday-service/service.yaml
+# Sermon cue sheet only: python scripts/cue_sheet.py examples/sunday-service/message-cues.yaml
+
+title: Sunday Service — Worked Example
+date: A Sunday in Ordinary Time
+call_time: 8:30 AM rehearsal · 9:00 AM service
+theme: cmg_service.json
+previews_dir: out/previews
+meta:
+  author: Shores Community Church
+
+backgrounds:
+  midnight_gold:
+    label: BG Midnight Gold
+    preview: backgrounds/bg-midnight-gold.jpg
+    pp_layer: Background
+    pp_loop: true
+
+sections:
+  - name: PRE-SERVICE
+    items:
+      - id: pre-service
+        deck: pre-service.yaml
+
+  - name: WORSHIP
+    items:
+      - id: song
+        deck: song.yaml
+
+  - name: SCRIPTURE & RESPONSE
+    items:
+      - id: welcome
+        kind: spoken
+        title: "Welcome & Prayer"
+        presenter: Pastor
+        duration: "2:00"
+      - id: scripture
+        deck: scripture.yaml
+
+  - name: MESSAGE
+    items:
+      - id: message
+        deck: message.yaml
+
+  - name: CLOSING
+    items:
+      - id: closing
+        deck: closing.yaml

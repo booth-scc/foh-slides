@@ -1,0 +1,29 @@
+title: Example Song
+kind: song
+output: out/Example Song.pptx
+background: midnight_gold
+planning:
+  arrangement: Example arrangement in C
+  sequence: Verse 1 · Chorus
+  singer: Worship team
+slides:
+- type: song
+  group: Verse 1
+  lines:
+  - PRAISE GOD FROM WHOM
+  - ALL BLESSINGS FLOW
+- type: song
+  group: Verse 1
+  lines:
+  - PRAISE HIM ALL CREATURES
+  - HERE BELOW
+- type: song
+  group: Chorus
+  lines:
+  - PRAISE HIM ABOVE
+  - YE HEAVENLY HOST
+- type: song
+  group: Chorus
+  lines:
+  - PRAISE FATHER SON
+  - AND HOLY GHOST

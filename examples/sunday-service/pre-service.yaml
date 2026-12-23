@@ -1,0 +1,16 @@
+title: Pre-Service
+kind: segment
+output: out/Pre-Service.pptx
+background: midnight_gold
+duration: "3:00"
+slides:
+  - type: statement
+    label: WELCOME
+    lines:
+      - SHORES
+      - COMMUNITY CHURCH
+  - type: statement
+    label: SUNDAY SERVICE
+    lines:
+      - GOOD
+      - MORNING

@@ -19,15 +19,21 @@ import hashlib
 import json
 import os
 import sys
+import uuid
 
 import numpy as np
 import yaml
+from lxml import etree
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
+
+SECTION_EXT_URI = "{521415D9-36F7-43E2-AB2F-B90AF26B5E84}"
+P14_NS = "http://schemas.microsoft.com/office/powerpoint/2010/main"
 
 SLIDE_W, SLIDE_H = 13.333, 7.5
 SCRIPTURE_LINE_MULT = 1.30      # used by the fitter (PowerPoint renders ~1.24)
@@ -45,24 +51,45 @@ class Theme:
         return self.data.get("name", "Untitled")
 
     @property
+    def mode(self):
+        """'baked' (generated dark background) or 'transparent' (ProPresenter motion bg)."""
+        return self.data.get("mode", "baked")
+
+    @property
+    def transparent(self):
+        return self.mode == "transparent"
+
+    @property
     def bg_top(self):
-        return self.data["background"]["top"]
+        bg = self.data.get("background") or {}
+        return bg.get("top") or self.data.get("contrast_bg") or "#0B0B0C"
 
     @property
     def bg_bottom(self):
-        return self.data["background"]["bottom"]
+        bg = self.data.get("background") or {}
+        return bg.get("bottom") or self.bg_top
 
     @property
     def glow(self):
-        return self.data["background"].get("glow", "#78522C")
+        return (self.data.get("background") or {}).get("glow", "#78522C")
 
     @property
     def glow_strength(self):
-        return float(self.data["background"].get("glow_strength", 0.30))
+        return float((self.data.get("background") or {}).get("glow_strength", 0.30))
+
+    @property
+    def contrast_bg(self):
+        """Reference background colour for contrast audits of transparent decks."""
+        return self.data.get("contrast_bg") or self.bg_top
 
     @property
     def primary(self):
         return self.data["ink"]["primary"]
+
+    @property
+    def title(self):
+        """Optional title-slide colour; falls back to the primary ink."""
+        return self.data["ink"].get("title") or self.primary
 
     @property
     def secondary(self):
@@ -96,12 +123,19 @@ class Theme:
 
     @property
     def scripture_sizes(self):
-        return self.data["sizes"].get(
-            "scripture", [46, 44, 42, 40, 38])
+        sizes = self.data["sizes"]
+        if "scripture" in sizes:
+            return sizes["scripture"]
+        lo = int(sizes.get("statement_min", 44))
+        hi = int(sizes.get("statement_max", lo))
+        return list(range(hi, lo - 1, -1))
 
     @property
     def min_size(self):
-        return min(self.scripture_sizes)
+        sizes = self.data["sizes"]
+        if "scripture" in sizes:
+            return min(sizes["scripture"])
+        return int(sizes.get("statement_min", 44))
 
     @property
     def body_bold(self):
@@ -114,6 +148,28 @@ class Theme:
     @property
     def max_lines(self):
         return int(self.data.get("type", {}).get("max_lines", 7))
+
+    @property
+    def uppercase(self):
+        return bool(self.data.get("type", {}).get("uppercase", False))
+
+    @property
+    def align(self):
+        return self.data.get("align") or self.data.get("type", {}).get("align", "left")
+
+    @property
+    def song_size(self):
+        return int(self.data["sizes"].get("song", 48))
+
+    @property
+    def song_max_lines(self):
+        return int(self.data.get("type", {}).get("song_max_lines", 2))
+
+    def box(self, key, default):
+        box = (self.data.get("layout") or {}).get(key)
+        if isinstance(box, dict):
+            return (float(box["x"]), float(box["y"]), float(box["w"]), float(box["h"]))
+        return default
 
     def size(self, key, default):
         return self.data["sizes"].get(key, default)
@@ -142,17 +198,23 @@ FONT_FILES = {
     ("Verdana", True, False): ["Verdana Bold.ttf"],
     ("Verdana", False, True): ["Verdana Italic.ttf"],
     ("Verdana", True, True): ["Verdana Bold Italic.ttf"],
+    ("CMG Sans", False, False): ["CMGSans-Regular.ttf"],
+    ("CMG Sans", True, False): ["CMGSans-Bold.ttf"],
+    ("CMG Sans", False, True): ["CMGSans-Italic.ttf"],
+    ("CMG Sans", True, True): ["CMGSans-BoldItalic.ttf"],
 }
 FALLBACKS = {
     "Georgia": ["DejaVuSerif.ttf", "LiberationSerif-Regular.ttf", "Times New Roman.ttf"],
     "Arial": ["DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
     "Verdana": ["DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
+    "CMG Sans": ["Verdana Bold.ttf", "verdanab.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
 }
 FONT_DIRS = [
     "/System/Library/Fonts/Supplemental",
     "/System/Library/Fonts",
     "/Library/Fonts",
     os.path.expanduser("~/Library/Fonts"),
+    os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Windows\Fonts"),
     "C:/Windows/Fonts",
     "/usr/share/fonts/truetype",
     "/usr/share/fonts",
@@ -191,11 +253,28 @@ def rgb(hexstr):
     return RGBColor.from_string(hexstr.replace("#", "").upper())
 
 
+def set_master_bg(prs, theme):
+    fill = prs.slide_masters[0].background.fill
+    if theme.transparent:
+        fill.background()
+    else:
+        fill.solid()
+        fill.fore_color.rgb = rgb(theme.bg_top)
+
+
 def set_slide_bg(slide, theme):
-    """Explicit fill. This is what keeps ProPresenter from importing white."""
+    """Explicit background declaration on every slide.
+
+    Baked themes get a solid fill so importers never show the master's white.
+    Transparent themes get an explicit <a:noFill/>; the motion background is a
+    ProPresenter action, not part of the .pptx.
+    """
     fill = slide.background.fill
-    fill.solid()
-    fill.fore_color.rgb = rgb(theme.bg_top)
+    if theme.transparent:
+        fill.background()
+    else:
+        fill.solid()
+        fill.fore_color.rgb = rgb(theme.bg_top)
 
 
 def set_spc(run, hundredths):
@@ -247,6 +326,17 @@ def hline(slide, x, y, w, color, weight=0.75):
     return shp
 
 
+def vline(slide, x, y, w, h, color):
+    """Vertical accent bar (width and height in inches)."""
+    shp = slide.shapes.add_shape(
+        MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = rgb(color)
+    shp.line.fill.background()
+    shp.shadow.inherit = False
+    return shp
+
+
 def wrap_lines(text, font, width_pt):
     words = text.split()
     lines, cur = [], ""
@@ -275,6 +365,85 @@ def fit_size(theme, text, width_in, height_in, sizes, bold=False, italic=False,
     size = sizes[-1]
     font = ImageFont.truetype(path, int(size))
     return size, len(wrap_lines(text, font, width_pt))
+
+
+# --------------------------------------------------------------------- sections / groups
+def grouped_ranges(slides_spec):
+    """Return [(group_name, start_idx, end_idx)] from slide `group` labels.
+
+    Group labels (e.g. Verse 1, Chorus) become PowerPoint sections in the
+    .pptx and are the labels the operator assigns to ProPresenter groups.
+    They must cover every slide in a grouped deck, be contiguous and unique:
+    each distinct verse/chorus/bridge is authored once, and repeated uses are
+    reused in the ProPresenter arrangement rather than duplicated in the deck.
+    """
+    slides_spec = slides_spec or []
+    any_group = any(s.get("group") for s in slides_spec)
+    if not any_group:
+        return []
+    missing = [i + 1 for i, s in enumerate(slides_spec) if not s.get("group")]
+    if missing:
+        raise ValueError(f"slide(s) {missing} are missing a `group` label")
+    groups = []
+    seen = set()
+    for i, s in enumerate(slides_spec):
+        g = str(s["group"])
+        if groups and groups[-1][0] == g:
+            groups[-1][2] = i
+        else:
+            if g in seen:
+                raise ValueError(
+                    f"group {g!r} is split or repeated; author each unique "
+                    "verse/chorus/bridge once as one contiguous group and reuse it "
+                    "in the ProPresenter arrangement instead of duplicating slides")
+            seen.add(g)
+            groups.append([g, i, i])
+    return [tuple(g) for g in groups]
+
+
+def add_powerpoint_sections(prs, groups, deck_title=""):
+    """Write PowerPoint sections (p14:sectionLst) for grouped slides."""
+    if not groups:
+        return
+    sld_ids = [sldId.get("id") for sldId in prs.slides._sldIdLst]
+    pres = prs.part._element
+    ext_lst = pres.find(qn("p:extLst"))
+    if ext_lst is None:
+        ext_lst = etree.SubElement(pres, qn("p:extLst"))
+    for old in list(ext_lst):
+        if old.get("uri") == SECTION_EXT_URI:
+            ext_lst.remove(old)
+    ext = etree.SubElement(ext_lst, qn("p:ext"))
+    ext.set("uri", SECTION_EXT_URI)
+    section_lst = etree.SubElement(
+        ext, f"{{{P14_NS}}}sectionLst", nsmap={"p14": P14_NS})
+    for name, start, end in groups:
+        sec = etree.SubElement(section_lst, f"{{{P14_NS}}}section")
+        sec.set("name", name)
+        guid = uuid.uuid5(uuid.NAMESPACE_URL, f"foh-slides:{deck_title}:{name}")
+        sec.set("id", "{" + str(guid).upper() + "}")
+        id_lst = etree.SubElement(sec, f"{{{P14_NS}}}sldIdLst")
+        for idx in range(start, end + 1):
+            sid = etree.SubElement(id_lst, f"{{{P14_NS}}}sldId")
+            sid.set("id", str(sld_ids[idx]))
+
+
+def read_powerpoint_sections(prs):
+    """Return [(section_name, [slide_index_1based, ...])] from a .pptx."""
+    sld_ids = [sldId.get("id") for sldId in prs.slides._sldIdLst]
+    pres = prs.part._element
+    ext_lst = pres.find(qn("p:extLst"))
+    if ext_lst is None:
+        return []
+    out = []
+    for ext in ext_lst.findall(qn("p:ext")):
+        if ext.get("uri") != SECTION_EXT_URI:
+            continue
+        for sec in ext.findall(f"{{{P14_NS}}}sectionLst/{{{P14_NS}}}section"):
+            ids = [el.get("id") for el in sec.findall(f"{{{P14_NS}}}sldIdLst/{{{P14_NS}}}sldId")]
+            idxs = [sld_ids.index(sid) + 1 for sid in ids if sid in sld_ids]
+            out.append((sec.get("name", ""), idxs))
+    return out
 
 
 # --------------------------------------------------------------------- background
@@ -327,11 +496,12 @@ class Deck:
         self.prs = Presentation()
         self.prs.slide_width = Inches(SLIDE_W)
         self.prs.slide_height = Inches(SLIDE_H)
-        mfill = self.prs.slide_masters[0].background.fill
-        mfill.solid()
-        mfill.fore_color.rgb = rgb(theme.bg_top)
-        self.bg_path, self.scrim_path = make_backgrounds(
-            theme, os.path.join(workdir, ".foh-cache"))
+        set_master_bg(self.prs, theme)
+        if theme.transparent:
+            self.bg_path = self.scrim_path = None
+        else:
+            self.bg_path, self.scrim_path = make_backgrounds(
+                theme, os.path.join(workdir, ".foh-cache"))
         self.margin = theme.margin
         self.width = SLIDE_W - 2 * self.margin
 
@@ -342,9 +512,17 @@ class Deck:
         return slide
 
     def _bg(self, slide):
+        if self.theme.transparent:
+            return
         pic = slide.shapes.add_picture(
             self.bg_path, 0, 0, width=Inches(SLIDE_W), height=Inches(SLIDE_H))
         pic._element.nvPicPr.cNvPr.set("descr", "Decorative dark background")
+
+    def _align(self):
+        return PP_ALIGN.CENTER if self.theme.align == "center" else PP_ALIGN.LEFT
+
+    def _fit_case(self, text):
+        return text.upper() if self.theme.uppercase else text
 
     def _kicker(self, slide, text, y=0.42, size=None, x=None, w=None):
         x = self.margin if x is None else x
@@ -380,15 +558,11 @@ class Deck:
         tb, tf = textbox(slide, self.margin - 0.03, 2.44, 11.0, 2.40)
         for i, line in enumerate(spec["title"]):
             _, r = para(tf, line, first=(i == 0), line_spacing=0.98)
-            style(r, self.theme.size("title", 68), self.theme.primary,
+            style(r, self.theme.size("title", 68), self.theme.title,
                   self.theme.serif, bold=True, spc=90)
         tb2, tf2 = textbox(slide, self.margin, 5.04, 10.2, 0.6)
         _, r2 = para(tf2, spec.get("subtitle", ""), first=True)
         style(r2, 28, self.theme.secondary, self.theme.serif)
-        if spec.get("credit"):
-            tb3, tf3 = textbox(slide, self.margin, 6.38, 10.0, 0.4)
-            _, r3 = para(tf3, spec["credit"], first=True)
-            style(r3, 14, self.theme.muted, self.theme.sans, spc=200, caps=True)
         self._notes(slide, spec.get("notes"))
         return slide
 
@@ -476,6 +650,147 @@ class Deck:
         self._notes(slide, spec.get("notes"))
         return slide
 
+    # -- service patterns ------------------------------------------------
+    def _spec_lines(self, spec):
+        if spec.get("lines"):
+            return [self._fit_case(str(line)) for line in spec["lines"]]
+        text = spec.get("text", "")
+        raw = str(text).splitlines() or [str(text)]
+        return [self._fit_case(line.strip()) for line in raw if line.strip()]
+
+    def _fits_one_line(self, lines, size, width_in, bold):
+        path = resolve_font(self.theme.serif, bold, False)
+        font = ImageFont.truetype(path, int(size))
+        limit = width_in * 72 * 0.985
+        return all(font.getlength(line) <= limit for line in lines)
+
+    def statement(self, spec):
+        """Full-screen service text: gold label at top, centred statement below.
+
+        Every paragraph in `lines` is one rendered line. The body takes the
+        largest size from statement_max down to statement_min that keeps each
+        line on one display line and the whole block inside its box.
+        """
+        slide = self._new()
+        self._bg(slide)
+        label = self._fit_case(spec.get("label") or spec.get("reference") or "")
+        subline = self._fit_case(spec.get("subline") or "")
+        lines = self._spec_lines(spec)
+        if not lines:
+            raise SystemExit("statement slide needs `lines` or `text`")
+
+        lx, ly, lw, lh = self.theme.box("label", (0.80, 0.38, 11.73, 0.55))
+        box_key = "statement_subline" if subline else "statement"
+        sx, sy, sw, sh = self.theme.box(box_key, (0.80, 1.24, 11.73, 5.62))
+        align = self._align()
+        bold = self.theme.body_bold
+        label_size = int(self.theme.size("label", 25))
+        tracking = int(self.theme.data.get("type", {}).get("label_tracking", 120))
+
+        if label:
+            if not self._fits_one_line([label], label_size, lw, True):
+                raise SystemExit(f"statement label does not fit: {label!r}")
+            tlb, tlf = textbox(slide, lx, ly, lw, lh, anchor=MSO_ANCHOR.MIDDLE)
+            _, rl = para(tlf, label, first=True, align=align)
+            style(rl, label_size, self.theme.accent, self.theme.sans,
+                  bold=True, spc=tracking)
+            rule_spec = (self.theme.data.get("layout") or {}).get("label_rule")
+            if isinstance(rule_spec, dict):
+                hline(slide, float(rule_spec["x"]), float(rule_spec["y"]),
+                      float(rule_spec["w"]), self.theme.accent,
+                      float(rule_spec.get("weight", 1.0)))
+
+        lo = int(self.theme.data["sizes"].get("statement_min", 44))
+        hi = int(self.theme.data["sizes"].get("statement_max", 140))
+        factor = float(self.theme.data.get("type", {}).get("statement_line", 1.08))
+        chosen = None
+        fixed = spec.get("size") or spec.get("statement_size")
+        if fixed:
+            fixed = int(fixed)
+            ls = round(fixed * factor)
+            if (fixed < lo or ls * len(lines) > sh * 72 + 0.5
+                    or not self._fits_one_line(lines, fixed, sw, bold)):
+                raise SystemExit(
+                    f"statement does not fit at its pinned size ({fixed}pt): {lines!r}\n"
+                    "Reduce the pinned size (theme minimum is "
+                    f"{lo}pt) or split the slide.")
+            chosen = fixed
+        else:
+            for size in range(hi, lo - 1, -1):
+                ls = round(size * factor)
+                total = ls * len(lines)
+                if total <= sh * 72 + 0.5 and self._fits_one_line(lines, size, sw, bold):
+                    chosen = size
+                    break
+            if chosen is None:
+                widest = max(lines, key=lambda t: ImageFont.truetype(
+                    resolve_font(self.theme.serif, bold, False), lo).getlength(t))
+                raise SystemExit(
+                    "statement does not fit at the theme minimum "
+                    f"({lo}pt, {self.theme.max_lines} lines max): {widest!r}\n"
+                    "Split it into another statement slide rather than shrinking the type.")
+        ls = round(chosen * factor)
+        bar = (self.theme.data.get("layout") or {}).get("bar")
+        if isinstance(bar, dict):
+            block_h = ls * len(lines) / 72.0
+            pad = float(bar.get("pad", 0.06))
+            vline(slide, float(bar["x"]),
+                  sy + (sh - block_h) / 2.0 - pad,
+                  float(bar.get("w", 0.045)), block_h + 2 * pad,
+                  self.theme.accent)
+        tb, tf = textbox(slide, sx, sy, sw, sh, anchor=MSO_ANCHOR.MIDDLE)
+        for i, line in enumerate(lines):
+            _, r = para(tf, line, first=(i == 0), line_spacing=Pt(ls), align=align)
+            style(r, chosen, self.theme.primary, self.theme.serif, bold=bold)
+
+        if subline:
+            if spec.get("rule", True):
+                rx, ry, rw, rh = self.theme.box("rule", (5.9165, 5.70, 1.50, 0.02))
+                hline(slide, rx, ry, rw, self.theme.accent, 1.0)
+            ux, uy, uw, uh = self.theme.box("subline", (0.80, 6.02, 11.73, 0.50))
+            sub_size = int(self.theme.size("subline", 28))
+            sub_track = int(self.theme.data.get("type", {}).get("subline_tracking", 220))
+            if not self._fits_one_line([subline], sub_size, uw - 0.25, True):
+                raise SystemExit(f"statement subline does not fit: {subline!r}")
+            tlb, tlf = textbox(slide, ux, uy, uw, uh, anchor=MSO_ANCHOR.MIDDLE)
+            _, rs = para(tlf, subline, first=True, align=align)
+            style(rs, sub_size, self.theme.secondary, self.theme.sans,
+                  bold=True, spc=sub_track)
+        self._notes(slide, spec.get("notes"))
+        return slide
+
+    def song(self, spec):
+        """Worship lyric slide: constant-size, lower-third, max two lines.
+
+        Lines are authored exactly as they should appear (no on-screen labels,
+        no punctuation, no auto-shrink). The builder fails loudly if a line
+        would wrap; split the lyric in the manifest instead.
+        """
+        slide = self._new()
+        self._bg(slide)
+        lines = self._spec_lines(spec)
+        if not lines:
+            raise SystemExit("song slide needs `lines` or `text`")
+        if len(lines) > self.theme.song_max_lines:
+            raise SystemExit(
+                f"song slide has {len(lines)} lines; max is {self.theme.song_max_lines}: {lines!r}")
+        x, y, w, h = self.theme.box("song", (0.55, 4.78, 12.23, 2.36))
+        size = self.theme.song_size
+        if not self._fits_one_line(lines, size, w, self.theme.body_bold):
+            too_wide = [line for line in lines
+                        if ImageFont.truetype(
+                            resolve_font(self.theme.serif, self.theme.body_bold, False),
+                            size).getlength(line) > w * 72 * 0.985]
+            raise SystemExit(
+                f"song lyric wraps at {size}pt (split it in the manifest): {too_wide!r}")
+        ls = round(size * float(self.theme.data.get("type", {}).get("song_line", 1.0625)))
+        tb, tf = textbox(slide, x, y, w, h, anchor=MSO_ANCHOR.MIDDLE)
+        for i, line in enumerate(lines):
+            _, r = para(tf, line, first=(i == 0), line_spacing=Pt(ls), align=self._align())
+            style(r, size, self.theme.primary, self.theme.serif, bold=self.theme.body_bold)
+        self._notes(slide, spec.get("notes"))
+        return slide
+
     def blank(self, spec):
         slide = self._new()
         self._bg(slide)
@@ -483,12 +798,17 @@ class Deck:
         return slide
 
     def build(self, spec):
+        try:
+            groups = grouped_ranges(spec["slides"])
+        except ValueError as exc:
+            raise SystemExit(f"{spec.get('title', 'deck')}: {exc}")
         for s in spec["slides"]:
             kind = s.get("type")
             fn = getattr(self, kind, None)
             if not fn or kind.startswith("_"):
                 raise SystemExit(f"Unknown slide type: {kind!r}")
             fn(s)
+        add_powerpoint_sections(self.prs, groups, spec.get("title", ""))
 
 
 # --------------------------------------------------------------------- manifest
@@ -498,19 +818,47 @@ def resolve(base, path):
     return path if os.path.isabs(path) else os.path.normpath(os.path.join(base, path))
 
 
-def build(manifest_path):
-    base = os.path.dirname(os.path.abspath(manifest_path))
-    with open(manifest_path) as f:
-        spec = yaml.safe_load(f)
-
-    theme_rel = spec.get("theme", "sanctuary")
+def resolve_theme(theme_rel, base):
+    """Resolve a theme path: absolute, relative to the manifest, or skill themes/."""
+    theme_rel = theme_rel or "sanctuary.json"
     theme_path = theme_rel if os.path.isabs(theme_rel) else os.path.join(base, theme_rel)
     if not os.path.exists(theme_path):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        theme_path = os.path.join(root, "themes", theme_rel.split("/")[-1])
+        name = theme_rel.split("/")[-1].split("\\")[-1]
+        theme_path = os.path.join(root, "themes", name)
         if not theme_path.endswith(".json"):
             theme_path += ".json"
-    theme = load_theme(theme_path)
+    if not os.path.exists(theme_path):
+        raise SystemExit(f"Theme not found: {theme_rel!r}")
+    return load_theme(theme_path)
+
+
+def apply_slide_defaults(spec):
+    """Return slides with deck-level defaults applied (e.g. statement_size).
+
+    A deck can pin every statement slide to one size with `statement_size`;
+    an individual slide's `size` overrides it.  Scripture decks use this so
+    the whole reading stays at one size across slides.
+    """
+    default = spec.get("statement_size")
+    out = []
+    for s in spec.get("slides") or []:
+        s = dict(s)
+        if default and s.get("type") == "statement" and not s.get("size"):
+            s["size"] = default
+        out.append(s)
+    return out
+
+
+def build_spec(spec, base, default_theme=None, output_override=None):
+    """Build one deck from an already-parsed manifest dict.
+
+    Returns (output_path, theme, slide_count). Used by build.py and by the
+    service builder, which passes `default_theme` from service.yaml.
+    """
+    theme_rel = spec.get("theme") or default_theme or "sanctuary"
+    theme = resolve_theme(theme_rel, base)
+    spec["slides"] = apply_slide_defaults(spec)
 
     for s in spec["slides"]:
         for key in ("image", "scrim"):
@@ -520,7 +868,7 @@ def build(manifest_path):
     deck = Deck(theme, base)
     deck.build(spec)
 
-    out = resolve(base, spec.get("output") or "deck.pptx")
+    out = output_override or resolve(base, spec.get("output") or "deck.pptx")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
 
     props = deck.prs.core_properties
@@ -531,6 +879,14 @@ def build(manifest_path):
 
     deck.prs.save(out)
     print(f"built {out}  ({len(deck.prs.slides)} slides, theme \"{theme.name}\")")
+    return out, theme, len(deck.prs.slides)
+
+
+def build(manifest_path):
+    base = os.path.dirname(os.path.abspath(manifest_path))
+    with open(manifest_path, encoding="utf-8") as f:
+        spec = yaml.safe_load(f)
+    out, _, _ = build_spec(spec, base)
     return out
 
 

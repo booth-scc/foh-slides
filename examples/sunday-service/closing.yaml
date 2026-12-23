@@ -1,0 +1,14 @@
+title: Closing
+kind: closing
+output: out/Closing.pptx
+background: midnight_gold
+duration: "1:00"
+slides:
+  - type: statement
+    label: CLOSING PRAYER
+    lines:
+      - LET US PRAY
+  - type: statement
+    label: CLOSING
+    lines:
+      - GO IN PEACE

@@ -13,9 +13,12 @@ Schema: see examples/donkey-and-sheep/cues.yaml.
 
 import argparse
 import os
-import subprocess
+import sys
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from service_common import print_pdf  # noqa: E402
+
 TYPE_COLOURS = {"IMAGE", "CLOSING"}
 
 CSS = """
@@ -148,7 +151,7 @@ def build_html(data):
 def render(path):
     import yaml
 
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
     base = os.path.dirname(os.path.abspath(path))
@@ -156,12 +159,10 @@ def render(path):
     out_html = os.path.join(base, stem + ".html")
     out_pdf = os.path.join(base, stem + ".pdf")
 
-    with open(out_html, "w") as f:
+    with open(out_html, "w", encoding="utf-8") as f:
         f.write(build_html(data))
 
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={out_pdf}", "file://" + out_html],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print_pdf(out_html, out_pdf)
     print("wrote", out_html)
     print("wrote", out_pdf)
 
