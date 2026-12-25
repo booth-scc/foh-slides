@@ -234,6 +234,8 @@ python scripts/verify.py examples/donkey-and-sheep/deck.yaml
 
 Give the `.pptx`, the contact sheets, and one line of operator instructions: import into ProPresenter, backgrounds are baked in, and **speaker notes do not survive that import** — PowerPoint-only. If the team presents from ProPresenter, ask whether the pastor needs the notes as a separate printed outline. Mention anything you changed in the source text (typos, citations, splits).
 
+**Native ProPresenter handoff (only when the church has the `propresenter` skill).** If that skill's `ruby check.rb` passes on the machine's workspace, the deck can land as a `.pro` instead of a `.pptx`: export the slides as full-bleed PNGs named `Slide01.png`, `Slide02.png`, … at 1920×1080 from PowerPoint or LibreOffice (not `out/preview/`, which is this skill's approximation), quit ProPresenter, then have the `propresenter` skill run `sermon_slides.rb --src DIR --name "YYYY-MM-DD - Title"` for a new presentation, or `replace_images.rb --notes N=TEXT` to fill an existing Planning Center–linked placeholder while keeping its cues and macros. Audit the service afterwards. If the check does not pass, keep the `.pptx` route above.
+
 Then write the cue sheet:
 
 ```bash
