@@ -234,7 +234,13 @@ python scripts/verify.py examples/donkey-and-sheep/deck.yaml
 
 Give the `.pptx`, the contact sheets, and one line of operator instructions: import into ProPresenter, backgrounds are baked in, and **speaker notes do not survive that import** — PowerPoint-only. If the team presents from ProPresenter, ask whether the pastor needs the notes as a separate printed outline. Mention anything you changed in the source text (typos, citations, splits).
 
-**Native ProPresenter handoff (only when the church has the `propresenter` skill).** If that skill's `ruby check.rb` passes on the machine's workspace, the deck can land as a `.pro` instead of a `.pptx`: export the slides as full-bleed PNGs named `Slide01.png`, `Slide02.png`, … at 1920×1080 from PowerPoint or LibreOffice (not `out/preview/`, which is this skill's approximation), quit ProPresenter, then have the `propresenter` skill run `sermon_slides.rb --src DIR --name "YYYY-MM-DD - Title"` for a new presentation, or `replace_images.rb --notes N=TEXT` to fill an existing Planning Center–linked placeholder while keeping its cues and macros. Audit the service afterwards. If the check does not pass, keep the `.pptx` route above.
+**Native ProPresenter handoff (only when the church has the `propresenter` skill).** Probe the active workspace first with the `propresenter` skill's `ruby workspace_probe.rb` (from its `pptools/` folder). Do not decide from `check.rb`: a retained ProPresenter 7 folder can pass while ProPresenter 22 ignores it.
+
+- **Active workspace is ProPresenter 22 (`pp22-native-loro-sqlite`):** build a `.probundle` with `python scripts/pp22_handoff.py "<deck>.pptx" --name "YYYY-MM-DD - Title"`. It re-runs the probe and refuses unless the active workspace is PP 22, exports the deck through PowerPoint (not `out/preview/`), writes full-bleed 1920×1080 `Slide01.png`…, uses `pro-crud` to build one cue per slide image (full-bleed media-filled slide elements, not blank background-media actions), and verifies the bundle by rendering it back and checking each slide matches its PNG. Requires Microsoft PowerPoint, `pro-crud` and the `propresenter` skill's `workspace_probe.rb`; if PowerPoint shows *Grant File Access*, click **Select…**, choose the output folder and **Grant Access** (once per folder). Never point `sermon_slides.rb`, `replace_images.rb` or any other `pptools` write tool at a PP 22 workspace. Give the operator the `.probundle` and: *open it in ProPresenter 22, choose the Library and Playlist in the Import Presentation dialog, click OK.* Speaker notes do not transfer. This branch makes a new presentation only; it does not fill an existing Planning Center–linked placeholder in place — if that is required, import the bundle and re-link the placeholder to it in ProPresenter's UI (verify the link afterwards).
+- **Active workspace is ProPresenter 7 (`pp7-protobuf`) and `ruby check.rb` passes on that active workspace:** the deck can land as a `.pro`: export real `Slide01.png`… files at 1920×1080 from PowerPoint (not `out/preview/`), quit ProPresenter, then have the `propresenter` skill run `sermon_slides.rb --src DIR --name "YYYY-MM-DD - Title"` for a new presentation, or `replace_images.rb --notes N=TEXT` to fill a linked placeholder while keeping its cues and macros. Audit the service afterwards.
+- **Workspace unknown / probe fails:** keep the `.pptx` route above.
+
+The cue sheet below is still required either way.
 
 Then write the cue sheet:
 
@@ -295,6 +301,7 @@ For transparent service themes use `"mode": "transparent"`, `"contrast_bg"`, and
 | `scripts/service_common.py` | Service loading, backgrounds, preview naming, headless PDF printing |
 | `scripts/cue_sheet.py` | Sermon-only cue sheet (HTML → PDF) from a cues YAML |
 | `scripts/normalize.py` | Bring an externally edited sermon deck back to the sanctuary type scale |
+| `scripts/pp22_handoff.py` | PP 22 new-presentation handoff: PowerPoint PDF → 1920×1080 PNGs → pro-crud `.probundle` (media-filled slides, verified) |
 | `themes/sanctuary.json` | Sermon palette, type scale, limits |
 | `themes/cmg_service.json` | ProPresenter service profile: transparent, CMG Sans, centred, 48 pt lyrics |
 | `themes/cmg_scripture.json` | Optional scripture-reading profile: same palette/fonts, left-aligned body, gold bar, label + gold rule |

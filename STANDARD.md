@@ -174,6 +174,7 @@ Notes live in the speaker-notes pane, but ProPresenter drops them on import — 
 | `scripts/service_common.py` | Service manifest loader, background/preview helpers, PDF printer |
 | `scripts/cue_sheet.py` | Sermon-only cue sheet (HTML → PDF) |
 | `scripts/normalize.py` | Restore an externally edited sermon deck to the sanctuary scale |
+| `scripts/pp22_handoff.py` | Optional PP 22 handoff: PowerPoint → 1920×1080 PNGs → pro-crud `.probundle` (new presentation only) |
 | `themes/sanctuary.json` | Sermon palette, type scale, limits |
 | `themes/cmg_service.json` | ProPresenter service profile (transparent, CMG Sans, centred, 48 pt lyrics) |
 | `themes/cmg_scripture.json` | Optional ProPresenter scripture-reading profile (left-aligned, gold bar, last-slide reference) |

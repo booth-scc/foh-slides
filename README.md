@@ -40,6 +40,9 @@ python scripts/verify.py examples/my-message/deck.yaml
 
 # 4. Print the sermon cue sheet (sermon deck only)
 python scripts/cue_sheet.py examples/my-message/cues.yaml
+
+# Optional: native ProPresenter 22 handoff (needs PowerPoint, pro-crud and the propresenter skill's probe)
+python scripts/pp22_handoff.py out/Deck.pptx --name "2026-12-27 - Title"
 ```
 
 `verify.py` writes `preview/slide-NN.png` and a contact sheet beside the deck, and exits non-zero if anything fails.
@@ -81,6 +84,7 @@ scripts/
   cue_sheet.py                sermon-only cue sheet
   inspect_source.py           PDF screen/notes inventory
   normalize.py                normalise an edited sermon deck
+  pp22_handoff.py             PP 22 .probundle from a sermon deck + PowerPoint
 examples/
   donkey-and-sheep/
   sunday-service/
@@ -88,7 +92,7 @@ examples/
 
 ## Requirements
 
-Python 3.9+, `python-pptx`, `pillow`, `pyyaml`, `pymupdf`, `numpy` (see `scripts/requirements.txt`). Verdana (stock macOS/Windows) for sermons; CMG Sans for the service profile. A Chromium browser for sermon cue-sheet PDFs.
+Python 3.9+, `python-pptx`, `pillow`, `pyyaml`, `pymupdf`, `numpy` (see `scripts/requirements.txt`). Verdana (stock macOS/Windows) for sermons; CMG Sans for the service profile. A Chromium browser for sermon cue-sheet PDFs. The optional PP 22 handoff (`scripts/pp22_handoff.py`) also needs Microsoft PowerPoint and `pro-crud` on PATH.
 
 ## Private
 
