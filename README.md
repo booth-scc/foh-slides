@@ -42,7 +42,8 @@ python scripts/verify.py examples/my-message/deck.yaml
 python scripts/cue_sheet.py examples/my-message/cues.yaml
 
 # Optional: native ProPresenter 22 handoff (needs PowerPoint, pro-crud and the propresenter skill's probe)
-python scripts/pp22_handoff.py out/Deck.pptx --name "2026-12-27 - Title"
+# --name is the presentation name ProPresenter will show (e.g. Old-to-New_FOH_2026-12-27)
+python scripts/pp22_handoff.py out/Deck.pptx --name "Old-to-New_FOH_2026-12-27"
 ```
 
 `verify.py` writes `preview/slide-NN.png` and a contact sheet beside the deck, and exits non-zero if anything fails.

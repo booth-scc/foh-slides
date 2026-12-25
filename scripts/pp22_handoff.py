@@ -13,7 +13,9 @@ Do not use this for a ProPresenter 7 protobuf workspace; run the propresenter sk
      backgrounds and layout come from PowerPoint, not verify.py's previews).
   2. Rasterise every page to full-bleed 1920x1080 PNGs: Slide01.png, Slide02.png, ...
   3. Use pro-crud to build a ProPresenter 22 .probundle: one cue per slide, each a
-     full-bleed slide element with its PNG as the element's media fill.
+     full-bleed slide element with its PNG as the element's media fill. The .pro payload is
+     named after --name because ProPresenter names the imported presentation after that
+     payload filename (not the bundle filename or the internal document name).
   4. Validate + render the bundle back and check every rendered slide matches its PNG
      (dimensions + mean pixel delta within static-renderer resampling tolerance), then
      print the file the operator opens in ProPresenter 22.
@@ -185,9 +187,15 @@ def build_bundle(pro_crud, pngs, outdir, name, group_name):
     from PIL import Image, ImageChops
 
     work = outdir / "pp22_handoff_build.pro"
-    bundle = outdir / f"{name.replace('/', '-').replace(':', '-')}.probundle"
-    if work.exists():
-        work.unlink()
+    safe_name = name.replace("/", "-").replace(":", "-")
+    # ProPresenter names the imported presentation after the .pro payload inside the bundle
+    # (not after the .probundle file or the document's internal name), so package the work
+    # file under the requested name.
+    payload = outdir / f"{safe_name}.pro"
+    bundle = outdir / f"{safe_name}.probundle"
+    for stale in (work, payload):
+        if stale.exists():
+            stale.unlink()
 
     def edit(*args):
         run([pro_crud, "edit", *map(str, args), "--output", str(work), "--replace"])
@@ -224,11 +232,19 @@ def build_bundle(pro_crud, pngs, outdir, name, group_name):
     if not v.get("valid"):
         raise HandoffError(f"pro-crud validate rejected {work}: {v.get('diagnostics')}")
 
-    run([pro_crud, "bundle", str(work), "--output", str(bundle), "--target-version", "22",
+    shutil.move(str(work), str(payload))
+    run([pro_crud, "bundle", str(payload), "--output", str(bundle), "--target-version", "22",
          "--json", "--replace"])
     v = pro_crud_json(pro_crud, "validate", bundle, "--format", "json")
     if not v.get("valid"):
         raise HandoffError(f"pro-crud validate rejected {bundle}: {v.get('diagnostics')}")
+    import zipfile
+    with zipfile.ZipFile(bundle) as z:
+        if f"{safe_name}.pro" not in z.namelist():
+            raise HandoffError(
+                f"{bundle.name} does not contain {safe_name}.pro; ProPresenter would import it "
+                "under the wrong presentation name"
+            )
 
     # Render the delivered bundle back and require every slide to be the expected full-bleed
     # image. pro-crud's static renderer resamples slightly (mean pixel delta ~1/255), so compare
@@ -251,8 +267,9 @@ def build_bundle(pro_crud, pngs, outdir, name, group_name):
                 raise HandoffError(
                     f"verify failed: rendered slide {i} differs from {png.name} (mean delta {mae:.2f}/255)"
                 )
-    if work.exists():
-        work.unlink()
+    for stale in (work, payload):
+        if stale.exists():
+            stale.unlink()
     return bundle
 
 
@@ -293,9 +310,11 @@ def main():
     print("Building ProPresenter 22 bundle with pro-crud...")
     bundle = build_bundle(args.pro_crud, pngs, outdir, args.name, args.group)
     print(f"Wrote: {bundle}")
+    print(f"Presentation name in ProPresenter: {args.name}")
     print("Slides: " + ", ".join(p.name for p in pngs[:3]) + (" ..." if len(pngs) > 3 else ""))
-    print("Import in ProPresenter 22: open the .probundle, pick the Library and Playlist in")
-    print("the Import Presentation dialog, then click OK. Speaker notes do not transfer.")
+    print("Import in ProPresenter 22: open the .probundle, pick the Library (Sermons for FOH")
+    print("decks) and Playlist (No Playlist) in the Import Presentation dialog, then click OK.")
+    print("Speaker notes do not transfer.")
 
 
 if __name__ == "__main__":
